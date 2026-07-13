@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nautilius Gym — тренажерний зал у Бучачі</title>
+<meta name="description" content="Nautilius Gym — сучасний тренажерний зал у Бучачі. Абонементи від 650₴/міс, персональні тренери, безлімітні візити та перше відвідування безкоштовно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .ntl-header,
+  .ntl-header * { box-sizing: border-box; }
+  .ntl-header input, .ntl-header textarea, .ntl-header select { font: inherit; }
+  .ntl-hero,
+  .ntl-hero * { box-sizing: border-box; }
+  .ntl-hero input, .ntl-hero textarea, .ntl-hero select { font: inherit; }
+  .ntl-about,
+  .ntl-about * { box-sizing: border-box; }
+  .ntl-about input, .ntl-about textarea, .ntl-about select { font: inherit; }
+  .ntl-services,
+  .ntl-services * { box-sizing: border-box; }
+  .ntl-services input, .ntl-services textarea, .ntl-services select { font: inherit; }
+  .ntl-trainers,
+  .ntl-trainers * { box-sizing: border-box; }
+  .ntl-trainers input, .ntl-trainers textarea, .ntl-trainers select { font: inherit; }
+  .ntl-prices,
+  .ntl-prices * { box-sizing: border-box; }
+  .ntl-prices input, .ntl-prices textarea, .ntl-prices select { font: inherit; }
+  .ntl-trial,
+  .ntl-trial * { box-sizing: border-box; }
+  .ntl-trial input, .ntl-trial textarea, .ntl-trial select { font: inherit; }
+  .ntl-reviews,
+  .ntl-reviews * { box-sizing: border-box; }
+  .ntl-reviews input, .ntl-reviews textarea, .ntl-reviews select { font: inherit; }
+  .ntl-faq,
+  .ntl-faq * { box-sizing: border-box; }
+  .ntl-faq input, .ntl-faq textarea, .ntl-faq select { font: inherit; }
+  .ntl-contacts,
+  .ntl-contacts * { box-sizing: border-box; }
+  .ntl-contacts input, .ntl-contacts textarea, .ntl-contacts select { font: inherit; }
+  .ntl-footer,
+  .ntl-footer * { box-sizing: border-box; }
+  .ntl-footer input, .ntl-footer textarea, .ntl-footer select { font: inherit; }
+
+  :root {
+    --ntl-white:  #ffffff;
+    --ntl-black:  #0d0d0d;
+    --ntl-blue:   #1357BE;
+    --ntl-blue2:  #2979FF;
+    --ntl-border: #e2e5ea;
+    --t-headline-font: 'Montserrat', sans-serif;
+    --t-text-font: 'Inter', sans-serif;
+  }
+  html, body { margin: 0; padding: 0; }
+
+  /* ════ GLOBAL ════ */
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  #about, #services, #trainers, #prices, #contacts, #first-visit, #reviews, #faq { scroll-margin-top: 116px; }
+  @media (max-width: 480px) { #about, #services, #trainers, #prices, #contacts, #first-visit, #reviews, #faq { scroll-margin-top: 100px; } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .ntl-header { background: var(--ntl-white); }
+    .ntl-header__mobile-menu { background: var(--ntl-white); }
+    .ntl-prices__card { background: var(--ntl-white); }
+    .ntl-prices__card--featured { background: var(--ntl-black); }
+    .ntl-trainers__card { background: #fff; }
+    .ntl-modal__backdrop { background: rgba(13,13,13,0.85); }
+    .ntl-modal__panel { background: rgba(13,13,13,0.97); }
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--ntl-blue2); outline-offset: 3px; }
+  [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+  [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] { opacity: 1; transform: none; transition: none; }
+  }
+  .ntl-ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.45); transform: scale(0); pointer-events: none; animation: ntl-ripple-anim 0.6s ease-out forwards; }
+  @keyframes ntl-ripple-anim { to { transform: scale(1); opacity: 0; } }
+
+  /* ════ HEADER ════ */
+  .ntl-header { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.82); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); font-family: var(--t-headline-font, sans-serif); box-shadow: 0 1px 0 var(--ntl-border); }
+  .ntl-header__ticker { background: var(--ntl-black); overflow: hidden; height: 36px; display: flex; align-items: center; }
+  .ntl-header__ticker-track { display: flex; align-items: center; white-space: nowrap; animation: ntl-ticker 28s linear infinite; }
+  .ntl-header__ticker-track:hover { animation-play-state: paused; }
+  @keyframes ntl-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ntl-header__ticker-item { display: inline-flex; align-items: center; gap: 10px; font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #fff; padding: 0 40px; }
+  .ntl-header__ticker-dot { display: inline-block; width: 6px; height: 6px; background: var(--ntl-blue2); clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); flex-shrink: 0; }
+  .ntl-header__ticker-phone { color: var(--ntl-blue2); text-decoration: none; font-weight: 700; transition: color 0.2s; }
+  .ntl-header__ticker-phone:hover { color: #fff; }
+  .ntl-header__main { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 40px; position: relative; }
+  .ntl-header__main::after { content: ''; position: absolute; bottom: 0; left: 20px; right: 20px; height: 2px; background: linear-gradient(90deg, var(--ntl-blue) 0%, var(--ntl-blue2) 60%, transparent 100%); }
+  .ntl-header__logo { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+  .ntl-header__logo-badge { width: 52px; height: 52px; background: var(--ntl-blue); clip-path: polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; overflow: hidden; transition: clip-path 0.35s ease, background 0.25s; }
+  .ntl-header__logo:hover .ntl-header__logo-badge { background: var(--ntl-black); clip-path: polygon(0% 0%,100% 0%,100% 100%,0% 100%); }
+  .ntl-header__logo-badge::after { content: ''; position: absolute; top: -40%; left: -40%; width: 50%; height: 180%; background: rgba(255,255,255,0.18); transform: rotate(25deg); transition: left 0.4s ease; }
+  .ntl-header__logo:hover .ntl-header__logo-badge::after { left: 120%; }
+  .ntl-header__logo-letter { color: #fff; font-family: var(--t-headline-font, sans-serif); font-size: 24px; font-weight: 900; line-height: 1; letter-spacing: -1px; font-style: italic; position: relative; z-index: 1; }
+  .ntl-header__logo-wordmark { display: flex; flex-direction: column; padding-left: 14px; border-left: 3px solid var(--ntl-blue); margin-left: 14px; line-height: 1.1; transition: border-color 0.25s; }
+  .ntl-header__logo:hover .ntl-header__logo-wordmark { border-color: var(--ntl-black); }
+  .ntl-header__logo-name { font-family: var(--t-headline-font, sans-serif); font-size: 22px; font-weight: 900; color: var(--ntl-black); letter-spacing: 3px; text-transform: uppercase; line-height: 1; }
+  .ntl-header__logo-name em { color: var(--ntl-blue); font-style: normal; transition: color 0.25s; }
+  .ntl-header__logo:hover .ntl-header__logo-name em { color: var(--ntl-black); }
+  .ntl-header__logo-sub { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; color: var(--ntl-blue); letter-spacing: 4px; text-transform: uppercase; margin-top: 3px; }
+  .ntl-header__nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .ntl-header__nav-link { font-family: var(--t-headline-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ntl-black); text-decoration: none; position: relative; padding: 8px 14px; display: block; transition: color 0.2s; overflow: hidden; }
+  .ntl-header__nav-link::before { content: ''; position: absolute; inset: 0; background: var(--ntl-blue); transform: translateY(101%); transition: transform 0.22s cubic-bezier(0.4,0,0.2,1); z-index: 0; }
+  .ntl-header__nav-link:hover { color: #fff; }
+  .ntl-header__nav-link:hover::before { transform: translateY(0); }
+  .ntl-header__nav-link span { position: relative; z-index: 1; }
+  .ntl-header__cta { flex-shrink: 0; }
+  .ntl-header__cta-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ntl-blue); color: #fff; text-decoration: none; font-family: var(--t-headline-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 14px 24px; position: relative; overflow: hidden; clip-path: polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); transition: background 0.25s, transform 0.25s cubic-bezier(0.4,0,0.2,1), filter 0.25s; }
+  .ntl-header__cta-btn::before { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg,transparent 0%,rgba(255,255,255,0.22) 50%,transparent 100%); transform: skewX(-20deg); animation: ntl-shine 3.5s ease-in-out infinite; }
+  @keyframes ntl-shine { 0% { left: -75%; } 40% { left: 125%; } 100% { left: 125%; } }
+  .ntl-header__cta-btn:hover { background: var(--ntl-black); transform: scale(1.03); filter: drop-shadow(0 8px 16px rgba(19,87,190,0.35)); }
+  .ntl-header__cta-btn:active { transform: scale(0.98); }
+  .ntl-header__cta-btn-arrow { display: inline-flex; transition: transform 0.2s; }
+  .ntl-header__cta-btn:hover .ntl-header__cta-btn-arrow { transform: translateX(4px); }
+  .ntl-header__burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; background: var(--ntl-black); border: none; clip-path: polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); cursor: pointer; padding: 11px 10px; flex-shrink: 0; transition: background 0.2s; }
+  .ntl-header__burger:hover { background: var(--ntl-blue); }
+  .ntl-header__burger-line { display: block; width: 100%; height: 2px; background: #fff; transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), opacity 0.2s; }
+  .ntl-header__burger.is-active .ntl-header__burger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .ntl-header__burger.is-active .ntl-header__burger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .ntl-header__burger.is-active .ntl-header__burger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .ntl-header__mobile-menu { display: grid; grid-template-rows: 0fr; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: grid-template-rows 0.35s cubic-bezier(0.4,0,0.2,1); }
+  .ntl-header__mobile-menu.is-open { grid-template-rows: 1fr; }
+  .ntl-header__mobile-inner { min-height: 0; overflow: hidden; padding: 8px 20px 28px; border-top: 3px solid var(--ntl-blue); opacity: 0; transition: opacity 0.2s ease; }
+  .ntl-header__mobile-menu.is-open .ntl-header__mobile-inner { opacity: 1; transition: opacity 0.3s ease 0.1s; }
+  .ntl-header__mobile-link { font-family: var(--t-headline-font, sans-serif); font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--ntl-black); text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--ntl-border); transition: color 0.2s, padding-left 0.2s; }
+  .ntl-header__mobile-link::after { content: '→'; font-size: 14px; color: var(--ntl-blue); transition: transform 0.2s; }
+  .ntl-header__mobile-link:hover { color: var(--ntl-blue); padding-left: 6px; }
+  .ntl-header__mobile-link:hover::after { transform: translateX(4px); }
+  .ntl-header__mobile-cta { margin-top: 24px; }
+  .ntl-header__mobile-cta .ntl-header__cta-btn { width: 100%; justify-content: center; clip-path: polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)); }
+  @media (max-width: 1100px) { .ntl-header__nav { gap: 0; } .ntl-header__nav-link { padding: 8px 10px; font-size: 10px; } }
+  @media (max-width: 960px) { .ntl-header__nav { display: none; } .ntl-header__cta { display: none; } .ntl-header__burger { display: flex; } }
+  @media (max-width: 480px) { .ntl-header__main { height: 64px; } .ntl-header__logo-badge { width: 42px; height: 42px; } .ntl-header__logo-letter { font-size: 19px; } .ntl-header__logo-name { font-size: 17px; letter-spacing: 2px; } .ntl-header__ticker-item { padding: 0 24px; font-size: 10px; } }
+
+  /* ════ HERO ════ */
+  .ntl-hero { position: relative; width: 100%; min-height: calc(100vh - 116px); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--ntl-black); }
+  .ntl-hero__bg { position: absolute; inset: 0; background-size: cover; background-position: center 20%; transform: scale(1.04); transition: transform 8s ease-out; }
+  .ntl-hero__bg.is-loaded { transform: scale(1); }
+  .ntl-hero__overlay-gradient { position: absolute; inset: 0; background: linear-gradient(175deg,rgba(13,13,13,0.45) 0%,rgba(13,13,13,0.25) 30%,rgba(13,13,13,0.80) 70%,rgba(13,13,13,0.97) 100%); z-index: 1; }
+  .ntl-hero__overlay-stripe { position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: linear-gradient(180deg,var(--ntl-blue2) 0%,var(--ntl-blue) 60%,transparent 100%); z-index: 2; }
+  .ntl-hero__overlay-beam { position: absolute; inset: 0; background: radial-gradient(650px circle at var(--mx, 28%) var(--my, 30%), rgba(41,121,255,0.20), transparent 60%); z-index: 1; pointer-events: none; transition: background 0.2s ease-out; }
+  .ntl-hero__overlay-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px); background-size: 60px 60px; z-index: 1; pointer-events: none; }
+  .ntl-hero__content { position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: 80px 20px 0; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .ntl-hero__eyebrow { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .ntl-hero__eyebrow-line { display: block; width: 40px; height: 2px; background: var(--ntl-blue2); }
+  .ntl-hero__eyebrow-text { font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--ntl-blue2); }
+  .ntl-hero__title { font-family: var(--t-headline-font, sans-serif); font-weight: 900; font-size: clamp(68px,11vw,152px); line-height: 0.9; letter-spacing: -2px; color: var(--ntl-white); text-transform: uppercase; margin: 0 0 32px; max-width: 900px; }
+  .ntl-hero__title-accent { color: var(--ntl-blue2); position: relative; display: inline-block; }
+  .ntl-hero__title-accent::after { content: ''; position: absolute; bottom: 4px; left: 0; width: 100%; height: 4px; background: var(--ntl-blue); transform: skewX(-8deg); }
+  .ntl-hero__title-outline { -webkit-text-stroke: 2px rgba(255,255,255,0.35); color: transparent; }
+  .ntl-hero__subtitle { font-family: var(--t-text-font, sans-serif); font-size: clamp(14px,1.6vw,18px); font-weight: 400; color: rgba(255,255,255,0.65); line-height: 1.65; max-width: 480px; margin: 0 0 48px; }
+  .ntl-hero__actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 80px; }
+  .ntl-hero__btn-primary { display: inline-flex; align-items: center; gap: 12px; background: var(--ntl-blue); color: #fff; text-decoration: none; font-family: var(--t-headline-font, sans-serif); font-size: 12px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; padding: 18px 32px; position: relative; overflow: hidden; clip-path: polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)); transition: background 0.25s, transform 0.25s cubic-bezier(0.4,0,0.2,1), filter 0.25s; }
+  .ntl-hero__btn-primary::before { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg,transparent 0%,rgba(255,255,255,0.22) 50%,transparent 100%); transform: skewX(-20deg); animation: ntl-hero-shine 3.5s ease-in-out infinite; }
+  @keyframes ntl-hero-shine { 0% { left: -75%; } 40% { left: 125%; } 100% { left: 125%; } }
+  .ntl-hero__btn-primary:hover { background: var(--ntl-blue2); transform: translateY(-3px) scale(1.03); filter: drop-shadow(0 14px 24px rgba(41,121,255,0.4)); }
+  .ntl-hero__btn-primary:active { transform: translateY(-1px) scale(0.99); }
+  .ntl-hero__btn-arrow { display: inline-flex; transition: transform 0.2s; }
+  .ntl-hero__btn-primary:hover .ntl-hero__btn-arrow { transform: translateX(5px); }
+  .ntl-hero__btn-secondary { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.75); text-decoration: none; font-family: var(--t-headline-font, sans-serif); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px; transition: color 0.2s, border-color 0.2s; }
+  .ntl-hero__btn-secondary:hover { color: #fff; border-color: var(--ntl-blue2); }
+  @media (max-width: 640px) {
+    .ntl-hero__content { padding-top: 56px; justify-content: flex-end; padding-bottom: 36px; }
+    .ntl-hero__eyebrow { margin-bottom: 20px; }
+    .ntl-hero__title { margin-bottom: 24px; letter-spacing: -1px; }
+    .ntl-hero__subtitle { margin-bottom: 32px; }
+    .ntl-hero__actions { margin-bottom: 44px; gap: 16px; flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 400px) {
+    .ntl-hero__content { padding: 40px 20px 28px; }
+    .ntl-hero__eyebrow { margin-bottom: 16px; }
+    .ntl-hero__title { margin-bottom: 20px; }
+    .ntl-hero__subtitle { margin-bottom: 28px; }
+    .ntl-hero__actions { margin-bottom: 36px; }
+    .ntl-hero__btn-primary { width: 100%; justify-content: center; }
+  }
+  .ntl-hero__statsbar { position: relative; z-index: 3; background: rgba(13,13,13,0.97); border-top: 1px solid rgba(255,255,255,0.06); }
+  .ntl-hero__statsbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(4,1fr); }
+  .ntl-hero__stat { display: flex; align-items: center; gap: 16px; padding: 28px 24px; border-right: 1px solid rgba(255,255,255,0.07); position: relative; transition: background 0.2s; }
+  .ntl-hero__stat:last-child { border-right: none; }
+  .ntl-hero__stat:hover { background: rgba(21,87,190,0.08); }
+  .ntl-hero__stat::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--ntl-blue); transform: scaleX(0); transition: transform 0.25s ease; }
+  .ntl-hero__stat:hover::before { transform: scaleX(1); }
+  .ntl-hero__stat-icon { width: 36px; height: 36px; flex-shrink: 0; filter: brightness(0) saturate(100%) invert(32%) sepia(98%) saturate(1200%) hue-rotate(200deg) brightness(95%); opacity: 0.9; }
+  .ntl-hero__stat-num { font-family: var(--t-headline-font, sans-serif); font-size: 30px; font-weight: 900; color: var(--ntl-white); line-height: 1; letter-spacing: -0.5px; }
+  .ntl-hero__stat-num sup { font-size: 16px; color: var(--ntl-blue2); vertical-align: super; }
+  .ntl-hero__stat-label { font-family: var(--t-text-font, sans-serif); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .ntl-hero__stat-hint { font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 400; letter-spacing: 0.2px; text-transform: none; color: rgba(255,255,255,0.28); line-height: 1.4; margin-top: 6px; max-width: 190px; }
+  .ntl-hero__scroll { position: absolute; bottom: 100px; right: 40px; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; }
+  .ntl-hero__scroll-label { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.35); writing-mode: vertical-rl; }
+  .ntl-hero__scroll-track { width: 1px; height: 60px; background: rgba(255,255,255,0.12); position: relative; overflow: hidden; }
+  .ntl-hero__scroll-thumb { position: absolute; top: -40%; left: 0; width: 100%; height: 40%; background: var(--ntl-blue2); animation: ntl-scroll-anim 2s ease-in-out infinite; }
+  @keyframes ntl-scroll-anim { 0% { top: -40%; } 100% { top: 140%; } }
+  @media (max-width: 960px) { .ntl-hero__statsbar-inner { grid-template-columns: repeat(2,1fr); } .ntl-hero__stat:nth-child(2) { border-right: none; } .ntl-hero__stat:nth-child(3),.ntl-hero__stat:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.07); } .ntl-hero__scroll { display: none; } }
+  @media (max-width: 480px) { .ntl-hero__stat { padding: 20px 16px; gap: 10px; } .ntl-hero__stat-num { font-size: 24px; } .ntl-hero__stat-icon { width: 28px; height: 28px; } .ntl-hero__btn-primary { padding: 15px 22px; } .ntl-hero__stat-hint { display: none; } }
+  @media (max-width: 400px) { .ntl-hero__statsbar-inner { grid-template-columns: 1fr; } .ntl-hero__stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); } .ntl-hero__stat:last-child { border-bottom: none; } .ntl-hero__stat:nth-child(3), .ntl-hero__stat:nth-child(4) { border-top: none; } }
+
+  /* ════ ABOUT ════ */
+  .ntl-about { background: var(--ntl-black); position: relative; overflow: hidden; color: #fff; }
+  .ntl-about__bg-num { position: absolute; bottom: -60px; right: -40px; font-family: var(--t-headline-font, sans-serif); font-size: clamp(160px,28vw,380px); font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.04); line-height: 1; pointer-events: none; user-select: none; letter-spacing: -10px; }
+  .ntl-about__header { max-width: 1200px; margin: 0 auto; padding: 176px 20px 120px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; position: relative; z-index: 2; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ntl-about__eyebrow { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .ntl-about__eyebrow-line { display: block; width: 40px; height: 2px; background: var(--ntl-blue2); flex-shrink: 0; }
+  .ntl-about__eyebrow-text { font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--ntl-blue2); }
+  .ntl-about__title { font-family: var(--t-headline-font, sans-serif); font-size: clamp(56px,8vw,108px); font-weight: 900; line-height: 0.9; letter-spacing: -3px; text-transform: uppercase; color: #fff; margin: 0; }
+  .ntl-about__title em { font-style: normal; color: var(--ntl-blue2); }
+  .ntl-about__title-outline { -webkit-text-stroke: 2px rgba(255,255,255,0.3); color: transparent; }
+  .ntl-about__header-right { display: flex; flex-direction: column; gap: 28px; padding-bottom: 6px; }
+  .ntl-about__lead { font-family: var(--t-text-font, sans-serif); font-size: clamp(15px,1.5vw,18px); font-weight: 400; color: rgba(255,255,255,0.6); line-height: 1.75; margin: 0; }
+  .ntl-about__lead strong { color: #fff; font-weight: 700; }
+  .ntl-about__since { display: inline-flex; align-items: center; gap: 16px; }
+  .ntl-about__since-num { font-family: var(--t-headline-font, sans-serif); font-size: 52px; font-weight: 900; color: var(--ntl-blue2); line-height: 1; letter-spacing: -2px; }
+  .ntl-about__since-label { font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); line-height: 1.4; }
+  .ntl-about__body { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; position: relative; z-index: 2; }
+  .ntl-about__photos { display: grid; grid-template-rows: auto auto; gap: 16px; padding: 128px 0; }
+  .ntl-about__photo-main { position: relative; overflow: hidden; aspect-ratio: 4/3; }
+  .ntl-about__photo-main img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
+  .ntl-about__photo-main:hover img { transform: scale(1.04); }
+  .ntl-about__photo-main::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--ntl-blue2) 0%, var(--ntl-blue) 100%); z-index: 1; }
+  .ntl-about__photo-main-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 20px 20px 24px; background: linear-gradient(to top, rgba(13,13,13,0.85) 0%, transparent 100%); font-family: var(--t-text-font, sans-serif); font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.6); z-index: 2; }
+  .ntl-about__photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ntl-about__photo-small { position: relative; overflow: hidden; aspect-ratio: 1; }
+  .ntl-about__photo-small img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .ntl-about__photo-small:hover img { transform: scale(1.06); }
+  .ntl-about__content { display: flex; flex-direction: column; justify-content: center; gap: 48px; padding: 128px 0 128px 40px; border-left: 1px solid rgba(255,255,255,0.08); }
+  .ntl-about__text { font-family: var(--t-text-font, sans-serif); font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.55); line-height: 1.8; margin: 0; }
+  .ntl-about__text strong { color: rgba(255,255,255,0.9); font-weight: 600; }
+  .ntl-about__values { display: flex; flex-direction: column; gap: 0; }
+  .ntl-about__value { display: flex; align-items: flex-start; gap: 20px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.07); transition: padding-left 0.25s cubic-bezier(0.4,0,0.2,1); }
+  .ntl-about__value:hover { padding-left: 6px; }
+  .ntl-about__value:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .ntl-about__value-icon { width: 40px; height: 40px; background: rgba(19,87,190,0.2); border: 1px solid rgba(41,121,255,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); transition: background 0.25s; }
+  .ntl-about__value:hover .ntl-about__value-icon { background: rgba(41,121,255,0.35); }
+  .ntl-about__value-icon img { width: 18px; height: 18px; filter: brightness(0) invert(1); opacity: 0.9; }
+  .ntl-about__value-title { font-family: var(--t-headline-font, sans-serif); font-size: 14px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #fff; margin: 0 0 4px; }
+  .ntl-about__value-desc { font-family: var(--t-text-font, sans-serif); font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.45); line-height: 1.6; margin: 0; }
+  .ntl-about__cta { display: inline-flex; align-items: center; gap: 14px; align-self: flex-start; background: var(--ntl-blue); color: #fff; text-decoration: none; font-family: var(--t-headline-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 16px 28px; position: relative; overflow: hidden; clip-path: polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); transition: background 0.25s, transform 0.25s cubic-bezier(0.4,0,0.2,1), filter 0.25s; }
+  .ntl-about__cta::before { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg,transparent 0%,rgba(255,255,255,0.18) 50%,transparent 100%); transform: skewX(-20deg); animation: ntl-about-shine 4s ease-in-out infinite; }
+  @keyframes ntl-about-shine { 0% { left: -75%; } 35% { left: 125%; } 100% { left: 125%; } }
+  .ntl-about__cta:hover { background: var(--ntl-blue2); transform: translateY(-3px) scale(1.03); filter: drop-shadow(0 14px 24px rgba(41,121,255,0.4)); }
+  .ntl-about__cta:active { transform: translateY(-1px) scale(0.99); }
+  .ntl-about__cta-arr { display: inline-flex; transition: transform 0.2s; }
+  .ntl-about__cta:hover .ntl-about__cta-arr { transform: translateX(4px); }
+  .ntl-about__location { position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.08); }
+  .ntl-about__location-inner { max-width: 1200px; margin: 0 auto; padding: 32px 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .ntl-about__location-items { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .ntl-about__location-item { display: flex; align-items: center; gap: 10px; }
+  .ntl-about__location-dot { width: 8px; height: 8px; background: var(--ntl-blue2); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); flex-shrink: 0; }
+  .ntl-about__location-text { font-family: var(--t-text-font, sans-serif); font-size: 12px; font-weight: 600; letter-spacing: 1px; color: rgba(255,255,255,0.45); text-transform: uppercase; }
+  .ntl-about__location-text strong { color: rgba(255,255,255,0.85); font-weight: 700; }
+  .ntl-about__location-link { font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--ntl-blue2); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; flex-shrink: 0; }
+  .ntl-about__location-link:hover { color: #fff; }
+  @media (max-width: 960px) { .ntl-about__header { grid-template-columns: 1fr; gap: 28px; padding-top: 120px; padding-bottom: 88px; } .ntl-about__body { grid-template-columns: 1fr; } .ntl-about__photos { padding: 88px 0 0; } .ntl-about__content { padding: 72px 0 112px; border-left: none; border-top: 1px solid rgba(255,255,255,0.08); } }
+  @media (max-width: 640px) { .ntl-about__header { padding: 112px 20px 72px; } .ntl-about__title { letter-spacing: -2px; } .ntl-about__content { gap: 36px; } .ntl-about__location-items { gap: 20px; } .ntl-about__since-num { font-size: 40px; } }
+  @media (max-width: 480px) { .ntl-about__photo-row { grid-template-columns: 1fr; } .ntl-about__photo-small { aspect-ratio: 16/9; } .ntl-about__cta { width: 100%; justify-content: center; } .ntl-about__location-inner { flex-direction: column; align-items: flex-start; gap: 16px; } }
+
+  /* ════ SERVICES ════ */
+  .ntl-services { background: #0d0d0d; position: relative; overflow: hidden; }
+  .ntl-services__head { max-width: 1200px; margin: 0 auto; padding: 168px 20px 136px; display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 40px; position: relative; z-index: 1; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .ntl-services__label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #2979FF; margin-bottom: 16px; }
+  .ntl-services__label::before { content: ''; display: block; width: 28px; height: 2px; background: #2979FF; flex-shrink: 0; }
+  .ntl-services__title { font-family: var(--t-headline-font, sans-serif); font-size: clamp(52px, 7.5vw, 96px); font-weight: 900; line-height: 0.9; letter-spacing: -3px; text-transform: uppercase; color: #fff; margin: 0; }
+  .ntl-services__title em { font-style: normal; color: #2979FF; }
+  .ntl-services__title-outline { -webkit-text-stroke: 2px rgba(255,255,255,0.25); color: transparent; }
+  .ntl-services__head-right { display: flex; flex-direction: column; justify-content: flex-end; gap: 32px; }
+  .ntl-services__lead { font-family: var(--t-text-font, sans-serif); font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.45); line-height: 1.75; margin: 0; }
+  .ntl-services__lead strong { color: rgba(255,255,255,0.85); }
+  .ntl-services__count-row { display: flex; align-items: center; gap: 32px; }
+  .ntl-services__count-item { display: flex; flex-direction: column; gap: 4px; }
+  .ntl-services__count-num { font-family: var(--t-headline-font, sans-serif); font-size: 36px; font-weight: 900; color: #2979FF; line-height: 1; letter-spacing: -1px; }
+  .ntl-services__count-label { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+  .ntl-services__count-div { width: 1px; height: 40px; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+  .ntl-services__body { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+  .ntl-services__featured { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .ntl-services__featured-photo { position: relative; overflow: hidden; aspect-ratio: 16/10; }
+  .ntl-services__featured-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; filter: brightness(0.75); }
+  .ntl-services__featured:hover .ntl-services__featured-photo img { transform: scale(1.04); }
+  .ntl-services__featured-photo-line { position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, #2979FF 0%, #1357BE 100%); z-index: 1; }
+  .ntl-services__featured-num { position: absolute; bottom: 20px; right: 24px; font-family: var(--t-headline-font, sans-serif); font-size: 64px; font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.2); line-height: 1; letter-spacing: -3px; z-index: 1; }
+  .ntl-services__featured-info { padding: 48px 48px 48px 56px; display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid rgba(255,255,255,0.07); }
+  .ntl-services__card-index { font-family: var(--t-text-font, sans-serif); font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #2979FF; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .ntl-services__card-index::before { content: ''; display: block; width: 20px; height: 1px; background: #2979FF; }
+  .ntl-services__card-name { font-family: var(--t-headline-font, sans-serif); font-size: clamp(28px, 3vw, 42px); font-weight: 900; text-transform: uppercase; color: #fff; margin: 0 0 20px; line-height: 1; letter-spacing: -1px; }
+  .ntl-services__card-desc { font-family: var(--t-text-font, sans-serif); font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.5); line-height: 1.75; margin: 0; }
+  .ntl-services__featured-bottom { margin-top: 40px; }
+  .ntl-services__card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+  .ntl-services__card-tag { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2979FF; border: 1px solid rgba(41,121,255,0.3); padding: 5px 10px; }
+  .ntl-services__cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .ntl-services__card { display: grid; grid-template-columns: auto 1fr; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.07); border-right: 1px solid rgba(255,255,255,0.07); position: relative; overflow: hidden; transition: background 0.25s, transform 0.25s cubic-bezier(0.4,0,0.2,1); text-decoration: none; }
+  .ntl-services__card:hover { transform: translateY(-3px); }
+  .ntl-services__card:nth-child(even) { border-right: none; }
+  .ntl-services__card:hover { background: rgba(19,87,190,0.07); }
+  .ntl-services__card-stripe { width: 4px; background: rgba(255,255,255,0.05); transition: background 0.25s; flex-shrink: 0; }
+  .ntl-services__card:hover .ntl-services__card-stripe { background: #1357BE; }
+  .ntl-services__card-body { padding: 36px 36px 36px 32px; display: flex; flex-direction: column; gap: 16px; }
+  .ntl-services__card-head { display: flex; align-items: flex-start; gap: 20px; }
+  .ntl-services__card-icon { width: 44px; height: 44px; background: rgba(19,87,190,0.15); border: 1px solid rgba(41,121,255,0.2); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.25s, clip-path 0.3s; }
+  .ntl-services__card:hover .ntl-services__card-icon { background: rgba(41,121,255,0.3); clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+  .ntl-services__card-icon img { width: 18px; height: 18px; filter: brightness(0) invert(1); opacity: 0.85; }
+  .ntl-services__card-title { font-family: var(--t-headline-font, sans-serif); font-size: 18px; font-weight: 900; text-transform: uppercase; color: #fff; margin: 0; letter-spacing: 0.5px; line-height: 1.1; }
+  .ntl-services__card-text { font-family: var(--t-text-font, sans-serif); font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.4); line-height: 1.7; margin: 0; }
+  .ntl-services__card-footer { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .ntl-services__card-more { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.2); transition: color 0.2s; }
+  .ntl-services__card:hover .ntl-services__card-more { color: #2979FF; }
+  .ntl-services__card-arrow { width: 16px; height: 1px; background: rgba(255,255,255,0.15); position: relative; transition: background 0.2s, width 0.2s; }
+  .ntl-services__card:hover .ntl-services__card-arrow { background: #2979FF; width: 24px; }
+  .ntl-services__card-arrow::after { content: ''; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-right: 1px solid rgba(255,255,255,0.15); border-top: 1px solid rgba(255,255,255,0.15); transform: rotate(45deg); transition: border-color 0.2s; }
+  .ntl-services__card:hover .ntl-services__card-arrow::after { border-color: #2979FF; }
+  .ntl-services__cta { border-top: 1px solid rgba(255,255,255,0.07); position: relative; }
+  .ntl-services__cta::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #1357BE 0%, #2979FF 50%, transparent 100%); }
+  .ntl-services__cta-inner { max-width: 1200px; margin: 0 auto; padding: 52px 20px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .ntl-services__cta-text { font-family: var(--t-headline-font, sans-serif); font-size: clamp(20px, 2.8vw, 32px); font-weight: 900; letter-spacing: -0.5px; text-transform: uppercase; color: #fff; margin: 0; }
+  .ntl-services__cta-text em { font-style: normal; color: #2979FF; }
+  .ntl-services__cta-btn { display: inline-flex; align-items: center; gap: 12px; background: #1357BE; color: #fff; text-decoration: none; font-family: var(--t-headline-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 18px 32px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); white-space: nowrap; position: relative; overflow: hidden; transition: background 0.25s, transform 0.25s cubic-bezier(0.4,0,0.2,1), filter 0.25s; flex-shrink: 0; }
+  .ntl-services__cta-btn::before { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%); transform: skewX(-20deg); animation: ntl-srv-shine 4s ease-in-out infinite; }
+  @keyframes ntl-srv-shine { 0% { left: -75%; } 35% { left: 125%; } 100% { left: 125%; } }
+  .ntl-services__cta-btn:hover { background: #2979FF; transform: translateY(-3px) scale(1.03); filter: drop-shadow(0 14px 24px rgba(41,121,255,0.4)); }
+  .ntl-services__cta-btn:active { transform: translateY(-1px) scale(0.99); }
+  .ntl-services__cta-arr { display: inline-flex; transition: transform 0.2s; }
+  .ntl-services__cta-btn:hover .ntl-services__cta-arr { transform: translateX(4px); }
+  @media (max-width: 960px) {
+    .ntl-services__head { grid-template-columns: 1fr; gap: 24px; }
+    .ntl-services__featured { grid-template-columns: 1fr; }
+    .ntl-services__featured-info { padding: 36px 24px; border-left: none; border-top: 1px solid rgba(255,255,255,0.07); }
+  }
+  @media (max-width: 640px) {
+    .ntl-services__head { padding: 112px 20px 88px; }
+    .ntl-services__cards { grid-template-columns: 1fr; }
+    .ntl-services__card { border-right: none; }
+    .ntl-services__card-body { padding: 28px 24px 28px 20px; }
+    .ntl-services__cta-inner { flex-direction: column; align-items: flex-start; }
+    .ntl-services__cta-btn { width: 100%; justify-content: center; }
+    .ntl-services__count-row { gap: 20px; }
+  }
+  @media (max-width: 480px) {
+    .ntl-services__title { letter-spacing: -2px; }
+    .ntl-services__featured-info { padding: 28px 20px; }
+    .ntl-services__featured-bottom { margin-top: 24px; }
+  }
+
+  /* ════ TRAINERS ════ */
+  .ntl-trainers { background: #f7f7f5; position: relative; overflow: hidden; }
+  .ntl-trainers__bg-word { position: absolute; top: 40px; right: -20px; font-family: var(--t-headline-font, sans-serif); font-size: clamp(100px,18vw,240px); font-weight: 900; letter-spacing: -6px; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(19,87,190,0.08); pointer-events: none; user-select: none; line-height: 1; }
+  .ntl-trainers__head { max-width: 1200px; margin: 0 auto; padding: 168px 20px 120px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; position: relative; z-index: 1; }
+  .ntl-trainers__label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #1357BE; margin-bottom: 16px; }
+  .ntl-trainers__label::before { content: ''; display: block; width: 28px; height: 2px; background: #1357BE; flex-shrink: 0; }
+  .ntl-trainers__title { font-family: var(--t-headline-font, sans-serif); font-size: clamp(54px,8vw,100px); font-weight: 900; line-height: 0.9; letter-spacing: -3px; text-transform: uppercase; color: #0d0d0d; margin: 0; }
+  .ntl-trainers__title em { font-style: normal; color: #1357BE; }
+  .ntl-trainers__head-count { font-family: var(--t-headline-font, sans-serif); font-size: clamp(48px,7vw,96px); font-weight: 900; color: transparent; -webkit-text-stroke: 2px #d0d0ce; letter-spacing: -3px; line-height: 1; flex-shrink: 0; }
+  .ntl-trainers__grid { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; position: relative; z-index: 1; }
+  .ntl-trainers__card { background: rgba(255,255,255,0.75); backdrop-filter: blur(10px) saturate(160%); -webkit-backdrop-filter: blur(10px) saturate(160%); display: flex; flex-direction: column; position: relative; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .ntl-trainers__card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.10); }
+  .ntl-trainers__photo-wrap { position: relative; overflow: hidden; aspect-ratio: 4/5; background: #e8e8e6; }
+  .ntl-trainers__photo { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .ntl-trainers__card:hover .ntl-trainers__photo { transform: scale(1.05); }
+  .ntl-trainers__photo-overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 55%; background: linear-gradient(to top,rgba(13,13,13,0.82) 0%,transparent 100%); }
+  .ntl-trainers__photo-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px; z-index: 2; }
+  .ntl-trainers__photo-role { font-family: var(--t-text-font, sans-serif); font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #2979FF; margin-bottom: 6px; }
+  .ntl-trainers__photo-name { font-family: var(--t-headline-font, sans-serif); font-size: clamp(28px,3vw,40px); font-weight: 900; letter-spacing: -1px; text-transform: uppercase; color: #fff; margin: 0; line-height: 1; }
+  .ntl-trainers__photo-line { position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg,#2979FF 0%,#1357BE 100%); z-index: 2; }
+  .ntl-trainers__body { padding: 28px; display: flex; flex-direction: column; gap: 20px; flex: 1; }
+  .ntl-trainers__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ntl-trainers__tag { font-family: var(--t-text-font, sans-serif); font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #1357BE; background: rgba(19,87,190,0.07); padding: 5px 10px; }
+  .ntl-trainers__desc { font-family: var(--t-text-font, sans-serif); font-size: 14px; font-weight: 400; color: #666; line-height: 1.75; margin: 0; }
+  .ntl-trainers__stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: #ebebeb; border-top: 1px solid #ebebeb; border-bottom: 1px solid #ebebeb; }
+  .ntl-trainers__stat { background: #fff; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; transition: background 0.2s; }
+  .ntl-trainers__card:hover .ntl-trainers__stat { background: #fafaf9; }
+  .ntl-trainers__stat-val { font-family: var(--t-headline-font, sans-serif); font-size: 22px; font-weight: 900; color: #0d0d0d; letter-spacing: -1px; line-height: 1; }
+  .ntl-trainers__stat-val em { font-style: normal; color: #1357BE; font-size: 14px; }
+  .ntl-trainers__stat-key { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #bbb; }
+  .ntl-trainers__sched-label { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #bbb; margin-bottom: 10px; }
+  .ntl-trainers__sched-days { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ntl-trainers__sched-day { display: flex; flex-direction: column; align-items: center; gap: 3px; background: #f7f7f5; padding: 8px 10px; min-width: 52px; border-bottom: 2px solid transparent; transition: border-color 0.25s, background 0.25s; }
+  .ntl-trainers__card:hover .ntl-trainers__sched-day { background: rgba(19,87,190,0.05); border-color: #2979FF; }
+  .ntl-trainers__sched-d { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #1357BE; }
+  .ntl-trainers__sched-t { font-family: var(--t-text-font, sans-serif); font-size: 10px; font-weight: 600; color: #333; white-space: nowrap; }
+  .ntl-trainers__btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #0d0d0d; color: #fff; text-decoration: none; font-family: var(--t-headline-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 18px 24px; margin-top: auto; position: relative; overflow: hidden; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); transition: background 0.25s, filter 0.25s; }
+  .ntl-trainers__btn::before { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg,transparent 0%,rgba(255,255,255,0.15) 50%,transparent 100%); transform: skewX(-20deg); animation: ntl-t-shine 4s ease-in-out infinite; }
+  @keyframes ntl-t-shine { 0% { left: -75%; } 35% { left: 125%; } 100% { left: 125%; } }
+  .ntl-trainers__btn:hover { background: #1357BE; filter: drop-shadow(0 10px 20px rgba(19,87,190,0.35)); }
+  .ntl-trainers__btn-icon { width: 36px; height: 36px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); transition: background 0.2s, transform 0.2s; }
+  .ntl-trainers__btn:hover .ntl-trainers__btn-icon { background: rgba(255,255,255,0.2); transform: translateX(4px); }
+  .ntl-trainers__cta-strip { background: #0d0d0d; position: relative; overflow: hidden; margin-top: 64px; }
+  .ntl-trainers__cta-strip::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg,#1357BE 0%,#2979FF 60%,transparent 100%); }
+  .ntl-trainers__cta-inner { max-width: 1200px; margin: 0 auto; padding: 48px 20px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .ntl-trainers__cta-text { font-family: var(--t-headline-font, sans-serif); font-size: clamp(20px,3vw,32px); font-weight: 900; letter-spacing: -0.5px; text-transform: uppercase; color: #fff; margin: 0; }
+  .ntl-trainers__cta-text em { font-style: normal; color: #2979FF; }
+  .ntl-trainers__cta-btn { display: inline-flex; align-items: center; gap: 12px; background: #1357BE; color: #fff; text-decoration: none; font-family: var(--t-headline-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 16px 28px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); white-space: nowrap; transition: background 0.25s, transform 0.25s cubic-bezier(0.4,0,0.2,1), filter 0.25s; flex-shrink: 0; }
+  .ntl-trainers__cta-btn:hover { background: #2979FF; transform: translateY(-3px) scale(1.03); filter: drop-shadow(0 14px 24px rgba(41,121,255,0.4)); }
+  .ntl-trainers__cta-btn:active { transform: translateY(-1px) scale(0.99); }
+  .ntl-trainers__cta-arr { display: inline-flex; transition: transform 0.2s; }
+  .ntl-trainers__cta-btn:hover .ntl-trainers__cta-arr { transform: translateX(4px); }
+  @media (max-width: 960px) { .ntl-trainers__head { grid-template-columns: 1fr; gap: 8px; padding-top: 120px; padding-bottom: 88px; } .ntl-trainers__head-count { display: none; } .ntl-trainers__grid { gap: 16px; } }
+  @media (max-width: 640px) { .ntl-trainers__grid { grid-template-columns: 1fr; max-width: 480px; } .ntl-trainers__photo-wrap { aspect-ratio: 3/4; } .ntl-trainers__body { padding: 20px; gap: 16px; } .ntl-trainers__head { padding: 112px 20px 72px; } .ntl-trainers__cta-inner { flex-direction: column; align-items: flex-start; } .ntl-trainers__cta-btn { width: 100%; justify-content: center; } }
+  @media (max-width: 400px) { .ntl-trainers__sched-days { gap: 4px; } .ntl-trainers__sched-day { min-width: 46px; padding: 6px 8px; } .ntl-trainers__body { padding: 16px; } }
+
+  /* ════ PRICES ════ */
+  .ntl-prices { background: var(--ntl-white); padding: 180px 20px; position: relative; overflow: hidden; }
+  .ntl-prices::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(19,87,190,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(19,87,190,0.04) 1px,transparent 1px); background-size: 60px 60px; pointer-events: none; }
+  .ntl-prices::after { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg,var(--ntl-blue2) 0%,var(--ntl-blue) 50%,transparent 100%); }
+  .ntl-prices__inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .ntl-prices__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 64px; flex-wrap: wrap; }
+  .ntl-prices__eyebrow { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .ntl-prices__eyebrow-line { display: block; width: 40px; height: 2px; background: var(--ntl-blue); }
+  .ntl-prices__eyebrow-text { font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--ntl-blue); }
+  .ntl-prices__title { font-family: var(--t-headline-font, sans-serif); font-size: clamp(46px,7vw,84px); font-weight: 900; line-height: 0.92; letter-spacing: -2px; text-transform: uppercase; color: var(--ntl-black); margin: 0; }
+  .ntl-prices__title em { font-style: normal; color: var(--ntl-blue); }
+  .ntl-prices__title-outline { -webkit-text-stroke: 2px var(--ntl-black); color: transparent; }
+  .ntl-prices__note { font-family: var(--t-text-font, sans-serif); font-size: 15px; color: #666; line-height: 1.6; max-width: 300px; flex-shrink: 0; }
+  .ntl-prices__note strong { color: var(--ntl-black); font-weight: 700; }
+  .ntl-prices__grid { display: grid; grid-template-columns: 1fr 1fr 1.18fr 1fr; align-items: stretch; gap: 2px; background: var(--ntl-black); border: 2px solid var(--ntl-black); }
+  .ntl-prices__card { background: rgba(255,255,255,0.72); backdrop-filter: blur(12px) saturate(160%); -webkit-backdrop-filter: blur(12px) saturate(160%); padding: 40px 32px; position: relative; display: flex; flex-direction: column; transition: background 0.25s, transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s; overflow: hidden; }
+  .ntl-prices__card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -22px rgba(0,0,0,0.2); z-index: 1; }
+  .ntl-prices__card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--ntl-border); transition: background 0.25s; }
+  .ntl-prices__card:hover::before { background: var(--ntl-blue); }
+  .ntl-prices__card::after { content: ''; position: absolute; top: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 28px 28px 0; border-color: transparent var(--ntl-border) transparent transparent; transition: border-color 0.25s; }
+  .ntl-prices__card:hover::after { border-color: transparent var(--ntl-blue2) transparent transparent; }
+  .ntl-prices__plan { font-family: var(--t-text-font, sans-serif); font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--ntl-blue); margin-bottom: 12px; }
+  .ntl-prices__name { font-family: var(--t-headline-font, sans-serif); font-size: 22px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: var(--ntl-black); margin: 0 0 20px; line-height: 1; }
+  .ntl-prices__diff { font-family: var(--t-text-font, sans-serif); font-size: 12px; font-weight: 400; color: #777; line-height: 1.55; margin: -8px 0 20px; }
+  .ntl-prices__price-block { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--ntl-border); }
+  .ntl-prices__price { display: flex; align-items: baseline; gap: 4px; }
+  .ntl-prices__currency { font-family: var(--t-headline-font, sans-serif); font-size: 18px; font-weight: 700; color: var(--ntl-blue); }
+  .ntl-prices__amount { font-family: var(--t-headline-font, sans-serif); font-size: 52px; font-weight: 900; line-height: 1; letter-spacing: -2px; color: var(--ntl-black); transition: color 0.25s; }
+  .ntl-prices__card:hover .ntl-prices__amount { color: var(--ntl-blue); }
+  .ntl-prices__period { font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #999; margin-top: 4px; }
+  .ntl-prices__features { list-style: none; margin: 0 0 auto; padding: 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .ntl-prices__feature { display: flex; align-items: center; gap: 10px; font-family: var(--t-text-font, sans-serif); font-size: 13px; font-weight: 500; color: #444; line-height: 1.4; }
+  .ntl-prices__feature-icon { width: 18px; height: 18px; background: var(--ntl-blue); clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .ntl-prices__feature-check { display: block; width: 6px; height: 6px; background: #fff; clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); margin: auto; }
+  .ntl-prices__freeze { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 600; letter-spacing: 0.3px; color: #999; }
+  .ntl-prices__freeze-dot { width: 6px; height: 6px; background: var(--ntl-blue); clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); flex-shrink: 0; }
+  .ntl-prices__btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 32px; background: var(--ntl-black); color: #fff; text-decoration: none; font-family: var(--t-headline-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 14px 20px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); position: relative; overflow: hidden; transition: background 0.25s, transform 0.2s cubic-bezier(0.4,0,0.2,1), filter 0.25s; }
+  .ntl-prices__btn:hover { background: var(--ntl-blue); transform: scale(1.03); filter: drop-shadow(0 8px 16px rgba(19,87,190,0.3)); }
+  .ntl-prices__btn:active { transform: scale(0.98); }
+  .ntl-prices__btn-arrow { display: inline-flex; transition: transform 0.2s; }
+  .ntl-prices__btn:hover .ntl-prices__btn-arrow { transform: translateX(4px); }
+  .ntl-prices__card--featured { background: rgba(13,13,13,0.78); backdrop-filter: blur(12px) saturate(160%); -webkit-backdrop-filter: blur(12px) saturate(160%); box-shadow: 0 0 0 1px rgba(41,121,255,0.5), 0 25px 60px -28px rgba(19,87,190,0.6); padding: 56px 36px; margin: -20px 0; z-index: 2; }
+  .ntl-prices__card--featured:hover { box-shadow: 0 0 0 1px rgba(41,121,255,0.7), 0 35px 70px -20px rgba(19,87,190,0.45); transform: translateY(-12px); }
+  .ntl-prices__card--featured::before { background: var(--ntl-blue2); }
+  .ntl-prices__card--featured::after { border-color: transparent var(--ntl-blue2) transparent transparent; }
+  .ntl-prices__card--featured .ntl-prices__plan { color: var(--ntl-blue2); }
+  .ntl-prices__card--featured .ntl-prices__name { color: #fff; }
+  .ntl-prices__card--featured .ntl-prices__currency { color: var(--ntl-blue2); }
+  .ntl-prices__card--featured .ntl-prices__amount { color: #fff; }
+  .ntl-prices__card--featured:hover .ntl-prices__amount { color: var(--ntl-blue2); }
+  .ntl-prices__card--featured .ntl-prices__period { color: rgba(255,255,255,0.4); }
+  .ntl-prices__card--featured .ntl-prices__price-block { border-color: rgba(255,255,255,0.1); }
+  .ntl-prices__card--featured .ntl-prices__feature { color: rgba(255,255,255,0.8); }
+  .ntl-prices__card--featured .ntl-prices__feature-icon { background: var(--ntl-blue2); }
+  .ntl-prices__card--featured .ntl-prices__diff { color: rgba(255,255,255,0.5); }
+  .ntl-prices__card--featured .ntl-prices__freeze { color: rgba(255,255,255,0.4); }
+  .ntl-prices__card--featured .ntl-prices__freeze-dot { background: var(--ntl-blue2); }
+  .ntl-prices__badge { position: absolute; top: 20px; right: 32px; background: var(--ntl-blue2); color: #fff; font-family: var(--t-headline-font, sans-serif); font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; clip-path: polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px)); }
+  .ntl-prices__card--featured .ntl-prices__btn { background: var(--ntl-blue); }
+  .ntl-prices__card--featured .ntl-prices__btn:hover { background: var(--ntl-blue2); }
+  @media (max-width: 960px) { .ntl-prices__grid { grid-template-columns: repeat(2,1fr); } .ntl-prices { padding: 128px 20px; } .ntl-prices__head { margin-bottom: 48px; } .ntl-prices__card--featured { margin: 0; padding: 40px 32px; } }
+  @media (max-width: 640px) { .ntl-prices__grid { grid-template-columns: 1fr; } .ntl-prices__card { padding: 32px 24px; } .ntl-prices__card--featured { padding: 32px 24px; } .ntl-prices__title { font-size: 44px; } .ntl-prices__head { flex-direction: column; align-items: flex-start; gap: 20px; } .ntl-prices__note { max-width: 100%; } }
+  @media (max-width: 480px) { .ntl-prices { padding: 96px 16px; } .ntl-prices__amount { font-size: 44px; } }
+
+  /* ════ TRIAL ════ */
+  .ntl-trial { background: #f7f7f5; position: relative; overflow: hidden; }
+  .ntl-trial::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #1357BE 0%, #2979FF 50%, transparent 100%); }
+  .ntl-trial__inner { max-width: 1200px; margin: 0 auto; padding: 168px 20px 152px; position: relative; z-index: 1; }
+  .ntl-trial__head { margin-bottom: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+  .ntl-trial__label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #1357BE; margin-bottom: 16px; }
+  .ntl-trial__label::before { content: ''; display: block; width: 28px; height: 2px; background: #1357BE; flex-shrink: 0; }
+  .ntl-trial__title { font-family: var(--t-headline-font, sans-serif); font-size: clamp(46px,7vw,84px); font-weight: 900; line-height: 0.92; letter-spacing: -2px; text-transform: uppercase; color: #0d0d0d; margin: 0; }
+  .ntl-trial__title em { font-style: normal; color: #1357BE; }
+  .ntl-trial__head-desc { font-family: var(--t-text-font, sans-serif); font-size: 16px; color: #555; line-height: 1.75; margin: 0; align-self: end; }
+  .ntl-trial__head-desc strong { color: #0d0d0d; }
+  .ntl-trial__steps { display: grid; grid-template-columns: repeat(5, 1fr); background: #0d0d0d; }
+  .ntl-trial__step { padding: 40px 28px; border-right: 1px solid rgba(255,255,255,.06); transition: background .25s; }
+  .ntl-trial__step:last-child { border-right: none; }
+  .ntl-trial__step:hover { background: rgba(19,87,190,.08); }
+  .ntl-trial__step-num { font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 3px; color: #2979FF; text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .ntl-trial__step-num::before { content: ''; display: block; width: 16px; height: 1px; background: #2979FF; flex-shrink: 0; }
+  .ntl-trial__step-time { font-family: var(--t-headline-font, sans-serif); font-size: 12px; font-weight: 800; color: rgba(255,255,255,.22); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .ntl-trial__step-title { font-family: var(--t-headline-font, sans-serif); font-size: 17px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: .5px; margin: 0 0 10px; line-height: 1.1; }
+  .ntl-trial__step-desc { font-family: var(--t-text-font, sans-serif); font-size: 13px; color: rgba(255,255,255,.4); line-height: 1.65; margin: 0; }
+  .ntl-trial__guarantee { margin-top: 40px; background: #fff; border: 2px solid #0d0d0d; padding: 32px 40px; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .ntl-trial__guarantee-icon { width: 56px; height: 56px; background: #0d0d0d; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ntl-trial__guarantee-icon img { width: 24px; height: 24px; filter: brightness(0) invert(1); }
+  .ntl-trial__guarantee-body { flex: 1; min-width: 200px; }
+  .ntl-trial__guarantee-title { font-family: var(--t-headline-font, sans-serif); font-size: 18px; font-weight: 900; text-transform: uppercase; color: #0d0d0d; margin: 0 0 6px; letter-spacing: .5px; }
+  .ntl-trial__guarantee-text { font-family: var(--t-text-font, sans-serif); font-size: 14px; color: #555; line-height: 1.65; margin: 0; }
+  .ntl-trial__guarantee-text strong { color: #0d0d0d; }
+  .ntl-trial__guarantee-cta { display: inline-flex; align-items: center; gap: 12px; background: #1357BE; color: #fff; text-decoration: none; font-family: var(--t-headline-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 18px 32px; clip-path: polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); white-space: nowrap; flex-shrink: 0; transition: background .25s, transform .25s cubic-bezier(0.4,0,0.2,1), filter .25s; }
+  .ntl-trial__guarantee-cta:hover { background: #2979FF; transform: translateY(-3px) scale(1.03); filter: drop-shadow(0 14px 24px rgba(41,121,255,0.4)); }
+  .ntl-trial__guarantee-cta:active { transform: translateY(-1px) scale(0.99); }
+  .ntl-trial__guarantee-arr { display: inline-flex; transition: transform .2s; }
+  .ntl-trial__guarantee-cta:hover .ntl-trial__guarantee-arr { transform: translateX(4px); }
+  .ntl-trial__checklist { margin-top: 24px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .ntl-trial__check { display: flex; align-items: center; gap: 10px; font-family: var(--t-text-font, sans-serif); font-size: 13px; color: #555; }
+  .ntl-trial__check-dot { width: 8px; height: 8px; background: #1357BE; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); flex-shrink: 0; }
+  @media (max-width: 960px) { .ntl-trial__head { grid-template-columns: 1fr; gap: 20px; } .ntl-trial__steps { grid-template-columns: repeat(3,1fr); } .ntl-trial__step:nth-child(3) { border-right: none; } .ntl-trial__step:nth-child(4), .ntl-trial__step:nth-child(5) { border-top: 1px solid rgba(255,255,255,.06); } }
+  @media (max-width: 640px) { .ntl-trial__steps { grid-template-columns: 1fr; } .ntl-trial__step { border-right: none; border-bottom: 1px solid rgba(255,255,255,.06); } .ntl-trial__step:last-child { border-bottom: none; } .ntl-trial__inner { padding: 112px 20px; } .ntl-trial__guarantee { padding: 24px; gap: 24px; } .ntl-trial__guarantee-cta { width: 100%; justify-content: center; } .ntl-trial__checklist { gap: 16px; } }
+
+  /* ════ REVIEWS ════ */
+  .ntl-reviews { background: #0d0d0d; position: relative; overflow: hidden; color: #fff; }
+  .ntl-reviews::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg,#1357BE 0%,#2979FF 50%,transparent 100%); }
+  .ntl-reviews__bg-word { position: absolute; bottom: -60px; right: -20px; font-family: var(--t-headline-font, sans-serif); font-size: clamp(120px,18vw,260px); font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.03); letter-spacing: -6px; line-height: 1; pointer-events: none; user-select: none; }
+  .ntl-reviews__inner { max-width: 1200px; margin: 0 auto; padding: 168px 20px 152px; position: relative; z-index: 1; }
+  .ntl-reviews__head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .ntl-reviews__label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #2979FF; margin-bottom: 16px; }
+  .ntl-reviews__label::before { content: ''; display: block; width: 28px; height: 2px; background: #2979FF; flex-shrink: 0; }
+  .ntl-reviews__title { font-family: var(--t-headline-font, sans-serif); font-size: clamp(46px,7vw,84px); font-weight: 900; line-height: 0.92; letter-spacing: -2px; text-transform: uppercase; color: #fff; margin: 0; }
+  .ntl-reviews__title em { font-style: normal; color: #2979FF; }
+  .ntl-reviews__head-note { font-family: var(--t-text-font, sans-serif); font-size: 15px; color: rgba(255,255,255,.4); line-height: 1.75; margin: 0; align-self: end; }
+  .ntl-reviews__head-note strong { color: rgba(255,255,255,.85); }
+  .ntl-reviews__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; background: rgba(255,255,255,.06); }
+  .ntl-reviews__card { background: #0d0d0d; padding: 40px 32px; display: flex; flex-direction: column; gap: 24px; position: relative; transition: background .25s; }
+  .ntl-reviews__card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,.04); transition: background .25s; }
+  .ntl-reviews__card:hover { background: rgba(19,87,190,.07); }
+  .ntl-reviews__card:hover::before { background: #2979FF; }
+  .ntl-reviews__quote-mark { font-family: var(--t-headline-font, sans-serif); font-size: 72px; color: #2979FF; line-height: .6; margin-bottom: -4px; opacity: .35; user-select: none; }
+  .ntl-reviews__text { font-family: var(--t-text-font, sans-serif); font-size: 15px; color: rgba(255,255,255,.7); line-height: 1.75; margin: 0; flex: 1; }
+  .ntl-reviews__text em { font-style: italic; color: rgba(255,255,255,.9); }
+  .ntl-reviews__result { display: flex; align-items: center; gap: 10px; background: rgba(19,87,190,.15); border: 1px solid rgba(41,121,255,.2); padding: 10px 14px; }
+  .ntl-reviews__result-dot { width: 6px; height: 6px; background: #2979FF; clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); flex-shrink: 0; }
+  .ntl-reviews__result-text { font-family: var(--t-text-font, sans-serif); font-size: 12px; font-weight: 700; color: #2979FF; letter-spacing: .5px; }
+  .ntl-reviews__author { display: flex; align-items: center; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.07); }
+  .ntl-reviews__author-photo { width: 48px; height: 48px; object-fit: cover; object-position: center top; clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); flex-shrink: 0; }
+  .ntl-reviews__author-name { font-family: var(--t-headline-font, sans-serif); font-size: 14px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: .5px; margin: 0 0 3px; }
+  .ntl-reviews__author-meta { font-family: var(--t-text-font, sans-serif); font-size: 11px; color: rgba(255,255,255,.3); line-height: 1.4; }
+  @media (max-width: 960px) { .ntl-reviews__head { grid-template-columns: 1fr; gap: 20px; } .ntl-reviews__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .ntl-reviews__inner { padding: 112px 20px; } .ntl-reviews__card { padding: 28px 20px; } }
+
+  /* ════ FAQ ════ */
+  .ntl-faq { background: #f7f7f5; position: relative; overflow: hidden; }
+  .ntl-faq__inner { max-width: 1200px; margin: 0 auto; padding: 168px 20px 152px; }
+  .ntl-faq__head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
+  .ntl-faq__label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #1357BE; margin-bottom: 16px; }
+  .ntl-faq__label::before { content: ''; display: block; width: 28px; height: 2px; background: #1357BE; flex-shrink: 0; }
+  .ntl-faq__title { font-family: var(--t-headline-font, sans-serif); font-size: clamp(46px,7vw,80px); font-weight: 900; line-height: 0.92; letter-spacing: -2px; text-transform: uppercase; color: #0d0d0d; margin: 0; }
+  .ntl-faq__title em { font-style: normal; color: #1357BE; }
+  .ntl-faq__head-note { font-family: var(--t-text-font, sans-serif); font-size: 15px; color: #666; line-height: 1.75; margin: 0; align-self: end; }
+  .ntl-faq__list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; list-style: none; margin: 0; padding: 0; }
+  .ntl-faq__item { border-bottom: 1px solid #e2e5ea; }
+  .ntl-faq__item:first-child, .ntl-faq__item:nth-child(2) { border-top: 1px solid #e2e5ea; }
+  .ntl-faq__btn { width: 100%; background: none; border: none; cursor: pointer; padding: 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; }
+  .ntl-faq__q { font-family: var(--t-headline-font, sans-serif); font-size: 15px; font-weight: 800; color: #0d0d0d; text-transform: uppercase; letter-spacing: .3px; line-height: 1.2; transition: color .2s; }
+  .ntl-faq__btn:hover .ntl-faq__q { color: #1357BE; }
+  .ntl-faq__icon { width: 28px; height: 28px; min-width: 28px; background: #0d0d0d; clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); display: flex; align-items: center; justify-content: center; transition: background .2s, transform .3s; }
+  .ntl-faq__btn[aria-expanded="true"] .ntl-faq__icon { background: #1357BE; transform: rotate(45deg); }
+  .ntl-faq__body { overflow: hidden; max-height: 0; transition: max-height .35s cubic-bezier(.4,0,.2,1); }
+  .ntl-faq__body.is-open { max-height: 400px; }
+  .ntl-faq__a { font-family: var(--t-text-font, sans-serif); font-size: 14px; color: #555; line-height: 1.75; padding: 0 40px 24px 0; margin: 0; }
+  .ntl-faq__a strong { color: #0d0d0d; }
+  .ntl-faq__a a { color: #1357BE; text-decoration: none; }
+  .ntl-faq__a a:hover { text-decoration: underline; }
+  @media (max-width: 960px) { .ntl-faq__head { grid-template-columns: 1fr; gap: 20px; } .ntl-faq__list { grid-template-columns: 1fr; } .ntl-faq__item:nth-child(2) { border-top: none; } }
+  @media (max-width: 640px) { .ntl-faq__inner { padding: 112px 20px; } .ntl-faq__q { font-size: 14px; } .ntl-faq__btn { padding: 20px 0; } }
+
+  /* ════ CONTACTS ════ */
+  .ntl-contacts { background: #0d0d0d; position: relative; overflow: hidden; color: #fff; }
+  .ntl-contacts::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #1357BE 0%, #2979FF 50%, transparent 100%); }
+  .ntl-contacts__bg-word { position: absolute; bottom: -40px; right: -30px; font-family: var(--t-headline-font, sans-serif); font-size: clamp(120px, 20vw, 300px); font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.04); line-height: 1; letter-spacing: -8px; pointer-events: none; user-select: none; white-space: nowrap; }
+  .ntl-contacts__inner { max-width: 1200px; margin: 0 auto; padding: 168px 20px 0; position: relative; z-index: 1; }
+  .ntl-contacts__head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 56px; margin-bottom: 0; }
+  .ntl-contacts__label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #2979FF; margin-bottom: 16px; }
+  .ntl-contacts__label::before { content: ''; display: block; width: 28px; height: 2px; background: #2979FF; flex-shrink: 0; }
+  .ntl-contacts__title { font-family: var(--t-headline-font, sans-serif); font-size: clamp(52px, 7.5vw, 92px); font-weight: 900; line-height: 0.9; letter-spacing: -3px; text-transform: uppercase; color: #fff; margin: 0; }
+  .ntl-contacts__title em { font-style: normal; color: #2979FF; }
+  .ntl-contacts__title-outline { -webkit-text-stroke: 2px rgba(255,255,255,0.25); color: transparent; }
+  .ntl-contacts__head-desc { font-family: var(--t-text-font, sans-serif); font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.45); line-height: 1.75; margin: 0; align-self: end; }
+  .ntl-contacts__head-desc strong { color: rgba(255,255,255,0.85); }
+  .ntl-contacts__body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .ntl-contacts__info { padding: 56px 56px 56px 0; border-right: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 40px; }
+  .ntl-contacts__info-group { display: flex; flex-direction: column; gap: 4px; }
+  .ntl-contacts__info-label { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 12px; }
+  .ntl-contacts__info-item { display: flex; align-items: flex-start; gap: 14px; }
+  .ntl-contacts__info-dot { width: 6px; height: 6px; background: #2979FF; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); flex-shrink: 0; margin-top: 6px; }
+  .ntl-contacts__info-text { font-family: var(--t-text-font, sans-serif); font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .ntl-contacts__info-text strong { color: #fff; font-weight: 700; display: block; }
+  .ntl-contacts__phone-link { font-family: var(--t-headline-font, sans-serif); font-size: clamp(24px, 3vw, 36px); font-weight: 900; color: #fff; text-decoration: none; letter-spacing: -1px; transition: color 0.2s; display: inline-block; }
+  .ntl-contacts__phone-link:hover { color: #2979FF; }
+  .ntl-contacts__schedule { display: flex; flex-direction: column; gap: 8px; }
+  .ntl-contacts__sched-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .ntl-contacts__sched-row:last-child { border-bottom: none; }
+  .ntl-contacts__sched-day { font-family: var(--t-text-font, sans-serif); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+  .ntl-contacts__sched-time { font-family: var(--t-headline-font, sans-serif); font-size: 16px; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
+  .ntl-contacts__form-col { padding: 56px 0 56px 56px; }
+  .ntl-contacts__form-title { font-family: var(--t-headline-font, sans-serif); font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; color: #fff; margin: 0 0 32px; }
+  .ntl-cform { font-family: var(--t-text-font, sans-serif); display: flex; flex-direction: column; }
+  .ntl-cform input, .ntl-cform textarea, .ntl-cform select { font: inherit; }
+  .ntl-cform__body { display: flex; flex-direction: column; gap: 16px; }
+  .ntl-cform .vb-input-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .ntl-cform label { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.3); transition: color 0.2s; }
+  .ntl-cform input[type="text"],
+  .ntl-cform input[type="tel"],
+  .ntl-cform textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 14px 16px; font-size: 15px; outline: none; width: 100%; transition: border-color 0.2s, background 0.2s; resize: none; -webkit-appearance: none; }
+  .ntl-cform input[type="text"]:focus,
+  .ntl-cform input[type="tel"]:focus,
+  .ntl-cform textarea:focus { border-color: #2979FF; background: rgba(41,121,255,0.05); }
+  .ntl-cform input::placeholder,
+  .ntl-cform textarea::placeholder { color: rgba(255,255,255,0.2); }
+  .ntl-cform .t-input-error { font-family: var(--t-text-font, sans-serif); font-size: 11px; color: #ff5252; min-height: 16px; }
+  .ntl-cform .vb-input-group.has-error label { color: #ff5252; }
+  .ntl-cform .vb-input-group.has-error input,
+  .ntl-cform .vb-input-group.has-error textarea { border-color: #ff5252; background: rgba(255,82,82,0.06); }
+  .ntl-cform .vb-input-group.ntl-shake { animation: ntl-shake 0.4s cubic-bezier(0.36,0.07,0.19,0.97); }
+  @keyframes ntl-shake { 10%, 90% { transform: translateX(-1px); } 20%, 80% { transform: translateX(2px); } 30%, 50%, 70% { transform: translateX(-4px); } 40%, 60% { transform: translateX(4px); } }
+  .ntl-cform__submit { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: #1357BE; color: #fff; border: none; cursor: pointer; font-family: var(--t-headline-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 18px 32px; width: 100%; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); position: relative; overflow: hidden; transition: background 0.25s, transform 0.2s cubic-bezier(0.4,0,0.2,1), filter 0.25s; margin-top: 8px; }
+  .ntl-cform__submit::before { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%); transform: skewX(-20deg); animation: ntl-cform-shine 4s ease-in-out infinite; }
+  @keyframes ntl-cform-shine { 0% { left: -75%; } 35% { left: 125%; } 100% { left: 125%; } }
+  .ntl-cform__submit:hover { background: #2979FF; transform: scale(1.02); filter: drop-shadow(0 10px 18px rgba(41,121,255,0.35)); }
+  .ntl-cform__submit:active { transform: scale(0.99); }
+  .ntl-cform__submit:disabled { cursor: progress; animation: ntl-pulse 1.1s ease-in-out infinite; }
+  @keyframes ntl-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+  .ntl-cform__submit-arr { display: inline-flex; transition: transform 0.2s; }
+  .ntl-cform__submit:hover .ntl-cform__submit-arr { transform: translateX(4px); }
+  .ntl-cform__no-spam { display: flex; align-items: flex-start; gap: 8px; margin-top: -4px; font-family: var(--t-text-font, sans-serif); font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.5; }
+  .ntl-cform__no-spam-dot { width: 6px; height: 6px; margin-top: 5px; background: #2979FF; clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); flex-shrink: 0; }
+  .ntl-cform__privacy { font-family: var(--t-text-font, sans-serif); font-size: 11px; color: rgba(255,255,255,0.25); line-height: 1.5; text-align: center; }
+  .ntl-contacts__map { border-top: 1px solid rgba(255,255,255,0.07); position: relative; z-index: 1; height: 320px; overflow: hidden; }
+  .ntl-contacts__map iframe { width: 100%; height: 100%; border: none; display: block; filter: grayscale(100%) invert(90%) contrast(85%); opacity: 0.6; transition: opacity 0.3s; }
+  .ntl-contacts__map:hover iframe { opacity: 0.9; }
+  .ntl-contacts__map-overlay { position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, #2979FF 0%, #1357BE 100%); z-index: 2; }
+  @media (max-width: 960px) {
+    .ntl-contacts__head { grid-template-columns: 1fr; gap: 24px; }
+    .ntl-contacts__body { grid-template-columns: 1fr; }
+    .ntl-contacts__info { padding: 48px 0; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .ntl-contacts__form-col { padding: 48px 0 64px; }
+  }
+  @media (max-width: 640px) {
+    .ntl-contacts__inner { padding: 112px 20px 0; }
+    .ntl-contacts__head { padding-bottom: 40px; }
+    .ntl-contacts__title { letter-spacing: -2px; }
+    .ntl-contacts__map { height: 240px; }
+  }
+  @media (max-width: 480px) {
+    .ntl-contacts__phone-link { font-size: 24px; }
+    .ntl-contacts__info { gap: 32px; }
+  }
+
+  /* ════ FOOTER ════ */
+  .ntl-footer { background: #070707; border-top: 1px solid rgba(255,255,255,0.06); position: relative; overflow: hidden; }
+  .ntl-footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #1357BE 0%, #2979FF 40%, transparent 100%); }
+  .ntl-footer__inner { max-width: 1200px; margin: 0 auto; padding: 56px 20px 40px; }
+  .ntl-footer__top { display: grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items: start; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .ntl-footer__logo { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+  .ntl-footer__logo-badge { width: 44px; height: 44px; background: #1357BE; clip-path: polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.25s; }
+  .ntl-footer__logo:hover .ntl-footer__logo-badge { background: #2979FF; }
+  .ntl-footer__logo-letter { color: #fff; font-family: var(--t-headline-font, sans-serif); font-size: 20px; font-weight: 900; font-style: italic; line-height: 1; }
+  .ntl-footer__logo-wordmark { display: flex; flex-direction: column; padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.15); margin-left: 12px; line-height: 1.1; }
+  .ntl-footer__logo-name { font-family: var(--t-headline-font, sans-serif); font-size: 18px; font-weight: 900; color: #fff; letter-spacing: 3px; text-transform: uppercase; line-height: 1; }
+  .ntl-footer__logo-name em { color: #2979FF; font-style: normal; }
+  .ntl-footer__logo-sub { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.3); letter-spacing: 3px; text-transform: uppercase; margin-top: 3px; }
+  .ntl-footer__nav { display: flex; flex-direction: column; gap: 8px; padding-left: 40px; border-left: 1px solid rgba(255,255,255,0.06); }
+  .ntl-footer__nav-title { font-family: var(--t-text-font, sans-serif); font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.2); margin-bottom: 8px; }
+  .ntl-footer__nav-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .ntl-footer__nav-link { font-family: var(--t-headline-font, sans-serif); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; padding: 4px 0; position: relative; }
+  .ntl-footer__nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: #2979FF; transition: width 0.2s; }
+  .ntl-footer__nav-link:hover { color: #fff; }
+  .ntl-footer__nav-link:hover::after { width: 100%; }
+  .ntl-footer__contacts { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; flex-shrink: 0; }
+  .ntl-footer__contact-phone { font-family: var(--t-headline-font, sans-serif); font-size: 20px; font-weight: 900; color: #fff; text-decoration: none; letter-spacing: -0.5px; transition: color 0.2s; }
+  .ntl-footer__contact-phone:hover { color: #2979FF; }
+  .ntl-footer__contact-addr { font-family: var(--t-text-font, sans-serif); font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.3); text-align: right; line-height: 1.5; }
+  .ntl-footer__contact-hours { font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.25); letter-spacing: 0.5px; text-align: right; }
+  .ntl-footer__cta { display: inline-flex; align-items: center; gap: 10px; background: rgba(19,87,190,0.2); border: 1px solid rgba(41,121,255,0.25); color: #2979FF; text-decoration: none; font-family: var(--t-headline-font, sans-serif); font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 10px 18px; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); transition: background 0.25s, color 0.25s, transform 0.2s cubic-bezier(0.4,0,0.2,1); flex-shrink: 0; }
+  .ntl-footer__cta:hover { background: #1357BE; color: #fff; transform: scale(1.04); }
+  .ntl-footer__cta:active { transform: scale(0.98); }
+  .ntl-footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 28px; flex-wrap: wrap; }
+  .ntl-footer__copy { font-family: var(--t-text-font, sans-serif); font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.2); letter-spacing: 0.5px; }
+  .ntl-footer__copy strong { color: rgba(255,255,255,0.4); font-weight: 700; }
+  .ntl-footer__badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--t-text-font, sans-serif); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.15); }
+  .ntl-footer__badge::before { content: ''; display: block; width: 24px; height: 1px; background: rgba(255,255,255,0.1); }
+  @media (max-width: 960px) {
+    .ntl-footer__top { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+    .ntl-footer__logo { grid-column: 1 / -1; }
+    .ntl-footer__contacts { align-items: flex-start; }
+    .ntl-footer__contact-addr, .ntl-footer__contact-hours { text-align: left; }
+  }
+  @media (max-width: 640px) {
+    .ntl-footer__top { grid-template-columns: 1fr; gap: 32px; }
+    .ntl-footer__nav { padding-left: 0; border-left: none; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; }
+    .ntl-footer__bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .ntl-footer__cta { width: 100%; justify-content: center; }
+  }
+  @media (max-width: 480px) {
+    .ntl-footer__inner { padding: 40px 20px 32px; }
+    .ntl-footer__nav-links { gap: 4px 12px; }
+  }
+
+  /* ══ SUCCESS MODAL ══ */
+  .ntl-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; visibility: hidden; opacity: 0; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+  .ntl-modal.is-open { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+  .ntl-modal__backdrop { position: absolute; inset: 0; background: rgba(13,13,13,0.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; }
+  .ntl-modal__panel { position: relative; z-index: 1; max-width: 440px; width: 100%; background: rgba(13,13,13,0.78); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(41,121,255,0.35); padding: 44px 36px; text-align: center; transform: translateY(20px) scale(0.96); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); box-shadow: 0 40px 100px -20px rgba(0,0,0,0.55); }
+  .ntl-modal.is-open .ntl-modal__panel { transform: translateY(0) scale(1); }
+  .ntl-modal__close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; background: rgba(255,255,255,0.08); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); transition: background 0.2s, transform 0.2s; }
+  .ntl-modal__close:hover { background: rgba(255,255,255,0.18); transform: rotate(90deg); }
+  .ntl-modal__icon { width: 56px; height: 56px; background: var(--ntl-blue2); clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+  .ntl-modal__title { font-family: var(--t-headline-font, sans-serif); font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: #fff; margin: 0 0 12px; }
+  .ntl-modal__text { font-family: var(--t-text-font, sans-serif); font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.65; margin: 0 0 28px; }
+  .ntl-modal__btn { display: inline-flex; align-items: center; justify-content: center; background: var(--ntl-blue); color: #fff; border: none; cursor: pointer; font-family: var(--t-headline-font, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 14px 32px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); transition: background 0.25s, transform 0.2s cubic-bezier(0.4,0,0.2,1); }
+  .ntl-modal__btn:hover { background: var(--ntl-blue2); transform: scale(1.03); }
+  .ntl-modal__btn:active { transform: scale(0.98); }
+  @media (max-width: 480px) { .ntl-modal__panel { padding: 36px 24px; } }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="ntl-header">
+  <div class="ntl-header__ticker" aria-hidden="true">
+    <div class="ntl-header__ticker-track">
+      <span class="ntl-header__ticker-item"><span class="ntl-header__ticker-dot"></span>Nautilius Gym — Бучач</span>
+      <span class="ntl-header__ticker-item"><span class="ntl-header__ticker-dot"></span>Пн–Пт: 7:00–22:00 · Сб: 8:00–20:00 · Нд: 9:00–18:00</span>
+      <span class="ntl-header__ticker-item"><span class="ntl-header__ticker-dot"></span>Дзвоніть: <a class="ntl-header__ticker-phone" href="tel:+380975550000" tabindex="-1">+38 (097) 555-00-00</a></span>
+      <span class="ntl-header__ticker-item"><span class="ntl-header__ticker-dot"></span>Перше тренування — БЕЗКОШТОВНО</span>
+      <span class="ntl-header__ticker-item"><span class="ntl-header__ticker-dot"></span>Персональні тренери · Групові заняття · Кардіо зона</span>
+      <span class="ntl-header__ticker-item"><span class="ntl-header__ticker-dot"></span>Nautilius Gym — Бучач</span>
+      <span class="ntl-header__ticker-item"><span class="ntl-header__ticker-dot"></span>Пн–Пт: 7:00–22:00 · Сб: 8:00–20:00 · Нд: 9:00–18:00</span>
+      <span class="ntl-header__ticker-item"><span class="ntl-header__ticker-dot"></span>Дзвоніть: <a class="ntl-header__ticker-phone" href="tel:+380975550000" tabindex="-1">+38 (097) 555-00-00</a></span>
+      <span class="ntl-header__ticker-item"><span class="ntl-header__ticker-dot"></span>Перше тренування — БЕЗКОШТОВНО</span>
+      <span class="ntl-header__ticker-item"><span class="ntl-header__ticker-dot"></span>Персональні тренери · Групові заняття · Кардіо зона</span>
+    </div>
+  </div>
+  <div class="ntl-header__main">
+    <a href="#" class="ntl-header__logo" aria-label="Nautilius Gym">
+      <div class="ntl-header__logo-badge" aria-hidden="true"><span class="ntl-header__logo-letter">N</span></div>
+      <div class="ntl-header__logo-wordmark">
+        <span class="ntl-header__logo-name">NAUTILIUS <em>GYM</em></span>
+        <span class="ntl-header__logo-sub">Бучач · з 2012</span>
+      </div>
+    </a>
+    <nav aria-label="Головне меню">
+      <ul class="ntl-header__nav">
+        <li><a href="#about"    class="ntl-header__nav-link"><span>Про нас</span></a></li>
+        <li><a href="#services" class="ntl-header__nav-link"><span>Послуги</span></a></li>
+        <li><a href="#trainers" class="ntl-header__nav-link"><span>Тренери</span></a></li>
+        <li><a href="#prices"   class="ntl-header__nav-link"><span>Ціни</span></a></li>
+        <li><a href="#contacts" class="ntl-header__nav-link"><span>Контакти</span></a></li>
+      </ul>
+    </nav>
+    <div class="ntl-header__cta">
+      <a href="#order:Пробне тренування=0" class="ntl-header__cta-btn">
+        Прийти подивитись
+        <span class="ntl-header__cta-btn-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+    <button class="ntl-header__burger" id="ntlBurger" aria-label="Відкрити меню" aria-expanded="false">
+      <span class="ntl-header__burger-line"></span>
+      <span class="ntl-header__burger-line"></span>
+      <span class="ntl-header__burger-line"></span>
+    </button>
+  </div>
+  <nav class="ntl-header__mobile-menu" id="ntlMobileMenu" aria-hidden="true" aria-label="Мобільне меню">
+    <div class="ntl-header__mobile-inner">
+      <a href="#about"    class="ntl-header__mobile-link">Про нас</a>
+      <a href="#services" class="ntl-header__mobile-link">Послуги</a>
+      <a href="#trainers" class="ntl-header__mobile-link">Тренери</a>
+      <a href="#prices"   class="ntl-header__mobile-link">Ціни</a>
+      <a href="#contacts" class="ntl-header__mobile-link">Контакти</a>
+      <div class="ntl-header__mobile-cta">
+        <a href="#order:Пробне тренування=0" class="ntl-header__cta-btn">
+          Прийти подивитись
+          <span class="ntl-header__cta-btn-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="ntl-hero">
+  <div class="ntl-hero__bg" id="ntlHeroBg" style="background-image:url('https://static.tildacdn.one/tild6264-3737-4636-a331-313965633932/photo_2026-04-30_18-.jpg')"></div>
+  <div class="ntl-hero__overlay-gradient"></div>
+  <div class="ntl-hero__overlay-stripe"></div>
+  <div class="ntl-hero__overlay-beam"></div>
+  <div class="ntl-hero__overlay-grid"></div>
+  <a href="#about" class="ntl-hero__scroll" aria-label="Прокрутити вниз">
+    <span class="ntl-hero__scroll-label">Scroll</span>
+    <span class="ntl-hero__scroll-track"><span class="ntl-hero__scroll-thumb"></span></span>
+  </a>
+  <div class="ntl-hero__content">
+    <div class="ntl-hero__eyebrow">
+      <span class="ntl-hero__eyebrow-line"></span>
+      <span class="ntl-hero__eyebrow-text">Nautilius Gym · Бучач · з 2012</span>
+    </div>
+    <h1 class="ntl-hero__title">
+      Спробуй<br>
+      <span class="ntl-hero__title-accent">ще раз</span><br>
+      <span class="ntl-hero__title-outline">по-іншому</span>
+    </h1>
+    <p class="ntl-hero__subtitle">Для тих, хто вже пробував і кидав. У нас немає тиску, продажів і косих поглядів. Є зал, тренер і люди, схожі на тебе.</p>
+    <div class="ntl-hero__actions">
+      <a href="#order:Пробне тренування=0" class="ntl-hero__btn-primary">
+        Пробне тренування
+        <span class="ntl-hero__btn-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M11 5l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="#prices" class="ntl-hero__btn-secondary">Переглянути ціни</a>
+    </div>
+  </div>
+  <div class="ntl-hero__statsbar">
+    <div class="ntl-hero__statsbar-inner">
+      <div class="ntl-hero__stat">
+        <img class="ntl-hero__stat-icon" src="https://static.tildacdn.one/lib/icons/tilda/group_team_people.svg" alt="">
+        <div class="ntl-hero__stat-body">
+          <div class="ntl-hero__stat-num" data-target="500" data-sup="+">500<sup>+</sup></div>
+          <div class="ntl-hero__stat-label">Учасників</div>
+          <div class="ntl-hero__stat-hint">Не всі одночасно — пік до 35 осіб ввечері</div>
+        </div>
+      </div>
+      <div class="ntl-hero__stat">
+        <img class="ntl-hero__stat-icon" src="https://static.tildacdn.one/lib/icons/tilda/barbell_weight.svg" alt="">
+        <div class="ntl-hero__stat-body">
+          <div class="ntl-hero__stat-num" data-target="20" data-sup="+">20<sup>+</sup></div>
+          <div class="ntl-hero__stat-label">Тренажерів</div>
+          <div class="ntl-hero__stat-hint">Гантелі 2–50 кг, 2 стійки, кардіо</div>
+        </div>
+      </div>
+      <div class="ntl-hero__stat">
+        <img class="ntl-hero__stat-icon" src="https://static.tildacdn.one/lib/icons/tilda/watch_clock_time.svg" alt="">
+        <div class="ntl-hero__stat-body">
+          <div class="ntl-hero__stat-num" data-target="15" data-sup="h">15<sup>h</sup></div>
+          <div class="ntl-hero__stat-label">Годин роботи</div>
+          <div class="ntl-hero__stat-hint">Відкриті з 7 ранку — навіть до роботи</div>
+        </div>
+      </div>
+      <div class="ntl-hero__stat">
+        <img class="ntl-hero__stat-icon" src="https://static.tildacdn.one/lib/icons/tilda/win_pedestal.svg" alt="">
+        <div class="ntl-hero__stat-body">
+          <div class="ntl-hero__stat-num" data-target="12" data-sup="+">12<sup>+</sup></div>
+          <div class="ntl-hero__stat-label">Років досвіду</div>
+          <div class="ntl-hero__stat-hint">Відкрились 2012-го — ще до того як це стало модним</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="ntl-about" id="about">
+  <span class="ntl-about__bg-num" aria-hidden="true">2012</span>
+  <div class="ntl-about__header" data-reveal>
+    <div>
+      <div class="ntl-about__eyebrow">
+        <span class="ntl-about__eyebrow-line"></span>
+        <span class="ntl-about__eyebrow-text">Про нас · Nautilius Gym</span>
+      </div>
+      <h2 class="ntl-about__title">
+        Місце де<br>
+        <em>народжується</em><br>
+        <span class="ntl-about__title-outline">сила</span>
+      </h2>
+    </div>
+    <div class="ntl-about__header-right">
+      <p class="ntl-about__lead">
+        <strong>Nautilius Gym</strong> — зал без зайвого пафосу у Бучачі. Тут не треба бути спортсменом, щоб почати. Ми відкрились у <strong>2012 році</strong> і за цей час бачили сотні людей, схожих на тебе: прийшли з сумнівами — лишились із результатом.
+      </p>
+      <div class="ntl-about__since">
+        <span class="ntl-about__since-num">12+</span>
+        <span class="ntl-about__since-label">років<br>роботи</span>
+      </div>
+    </div>
+  </div>
+  <div class="ntl-about__body" data-reveal>
+    <div class="ntl-about__photos">
+      <div class="ntl-about__photo-main">
+        <img loading="lazy" decoding="async" src="https://static.tildacdn.one/tild3764-3130-4331-b164-356336346130/photo-1534438327276-.jpg" alt="Зал Nautilius Gym">
+        <div class="ntl-about__photo-main-caption">Тренажерна зона · Бучач</div>
+      </div>
+      <div class="ntl-about__photo-row">
+        <div class="ntl-about__photo-small">
+          <img loading="lazy" decoding="async" src="https://static.tildacdn.one/tild3162-3237-4863-a663-396631653030/photo-1637633716870-.jpg" alt="Силова зона">
+        </div>
+        <div class="ntl-about__photo-small">
+          <img loading="lazy" decoding="async" src="https://static.tildacdn.one/tild6634-3863-4833-a265-343063343235/photo-1676012088690-.jpg" alt="Кардіо зона">
+        </div>
+      </div>
+    </div>
+    <div class="ntl-about__content">
+      <p class="ntl-about__text">
+        У нас є все для ефективного тренування: <strong>сучасні тренажери</strong>, просторий зал, комфортні роздягальні та <strong>досвідчені тренери</strong>. Ми створили середовище, де хочеться повертатись знову — і де прогрес стає звичкою.
+      </p>
+      <div class="ntl-about__values">
+        <div class="ntl-about__value">
+          <div class="ntl-about__value-icon">
+            <img loading="lazy" decoding="async" src="https://static.tildacdn.one/lib/icons/tilda/barbell_weight.svg" alt="">
+          </div>
+          <div class="ntl-about__value-body">
+            <h3 class="ntl-about__value-title">Сучасне обладнання</h3>
+            <p class="ntl-about__value-desc">Гантелі 2–50 кг, 2 силові стійки, 3 регульовані лавки. Кондиціонер влітку, опалення взимку.</p>
+          </div>
+        </div>
+        <div class="ntl-about__value">
+          <div class="ntl-about__value-icon">
+            <img loading="lazy" decoding="async" src="https://static.tildacdn.one/lib/icons/tilda/group_team_people.svg" alt="">
+          </div>
+          <div class="ntl-about__value-body">
+            <h3 class="ntl-about__value-title">Спільнота</h3>
+            <p class="ntl-about__value-desc">Більшість — 25–45 років: офісні, вчителі, підприємці. Нема «качків», які дивляться зверхньо.</p>
+          </div>
+        </div>
+        <div class="ntl-about__value">
+          <div class="ntl-about__value-icon">
+            <img loading="lazy" decoding="async" src="https://static.tildacdn.one/lib/icons/tilda/watch_clock_time.svg" alt="">
+          </div>
+          <div class="ntl-about__value-body">
+            <h3 class="ntl-about__value-title">Зручний графік</h3>
+            <p class="ntl-about__value-desc">Відкриті Пн–Пт з 7:00 до 22:00. Шафки з замками, чисті душові — включено в абонемент.</p>
+          </div>
+        </div>
+        <div class="ntl-about__value">
+          <div class="ntl-about__value-icon">
+            <img loading="lazy" decoding="async" src="https://static.tildacdn.one/lib/icons/tilda/win_pedestal.svg" alt="">
+          </div>
+          <div class="ntl-about__value-body">
+            <h3 class="ntl-about__value-title">Результат</h3>
+            <p class="ntl-about__value-desc">Не обіцяємо результат словами. Але є люди, які ходять роками — можете поговорити з ними особисто.</p>
+          </div>
+        </div>
+      </div>
+      <a href="#order:Пробне тренування=0" class="ntl-about__cta">
+        Прийти на пробне тренування
+        <span class="ntl-about__cta-arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+  <div class="ntl-about__location">
+    <div class="ntl-about__location-inner">
+      <div class="ntl-about__location-items">
+        <div class="ntl-about__location-item">
+          <span class="ntl-about__location-dot"></span>
+          <span class="ntl-about__location-text"><strong>Бучач</strong>, Тернопільська обл.</span>
+        </div>
+        <div class="ntl-about__location-item">
+          <span class="ntl-about__location-dot"></span>
+          <span class="ntl-about__location-text">Пн–Пт <strong>7:00–22:00</strong></span>
+        </div>
+        <div class="ntl-about__location-item">
+          <span class="ntl-about__location-dot"></span>
+          <span class="ntl-about__location-text">Сб <strong>8:00–20:00</strong> · Нд <strong>9:00–18:00</strong></span>
+        </div>
+      </div>
+      <a href="#contacts" class="ntl-about__location-link">
+        Як дістатись
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="ntl-services" id="services">
+  <div class="ntl-services__head" data-reveal>
+    <div>
+      <div class="ntl-services__label">Послуги · Nautilius Gym</div>
+      <h2 class="ntl-services__title">
+        Все що<br>
+        потрібно для<br>
+        <em>результату</em>
+      </h2>
+    </div>
+    <div class="ntl-services__head-right">
+      <p class="ntl-services__lead">
+        Гантелі, штанги, тренажери, кардіо, душові з шафками. Все в одному місці — без черг до 18:00, без прихованих доплат. <strong>Клімат-контроль цілий рік.</strong>
+      </p>
+      <div class="ntl-services__count-row">
+        <div class="ntl-services__count-item">
+          <span class="ntl-services__count-num">20+</span>
+          <span class="ntl-services__count-label">Тренажерів</span>
+        </div>
+        <div class="ntl-services__count-div"></div>
+        <div class="ntl-services__count-item">
+          <span class="ntl-services__count-num">5</span>
+          <span class="ntl-services__count-label">Послуг</span>
+        </div>
+        <div class="ntl-services__count-div"></div>
+        <div class="ntl-services__count-item">
+          <span class="ntl-services__count-num">15h</span>
+          <span class="ntl-services__count-label">На добу</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ntl-services__body">
+    <div class="ntl-services__featured" data-reveal>
+      <div class="ntl-services__featured-photo">
+        <span class="ntl-services__featured-photo-line"></span>
+        <img loading="lazy" decoding="async" src="https://static.tildacdn.one/tild3764-3130-4331-b164-356336346130/photo-1534438327276-.jpg" alt="Силова зона">
+        <span class="ntl-services__featured-num" aria-hidden="true">01</span>
+      </div>
+      <div class="ntl-services__featured-info">
+        <div class="ntl-services__featured-top">
+          <div class="ntl-services__card-index">Послуга 01</div>
+          <h3 class="ntl-services__card-name">Силова зона</h3>
+          <p class="ntl-services__card-desc">Штанги, гантелі від 2 до 50 кг, стійки для присідань, лавки під різними кутами — повний арсенал для силового тренування будь-якої складності. Достатньо місця, щоб не чекати в черзі.</p>
+        </div>
+        <div class="ntl-services__featured-bottom">
+          <div class="ntl-services__card-tags">
+            <span class="ntl-services__card-tag">Пауерліфтинг</span>
+            <span class="ntl-services__card-tag">Бодібілдинг</span>
+            <span class="ntl-services__card-tag">Вільні ваги</span>
+            <span class="ntl-services__card-tag">Штанги й гантелі</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ntl-services__cards" data-reveal>
+      <div class="ntl-services__card">
+        <div class="ntl-services__card-stripe"></div>
+        <div class="ntl-services__card-body">
+          <div class="ntl-services__card-head">
+            <div class="ntl-services__card-icon">
+              <img loading="lazy" decoding="async" src="https://static.tildacdn.one/lib/icons/tilda/run_track_cardio.svg" alt="">
+            </div>
+            <div>
+              <div class="ntl-services__card-index">Послуга 02</div>
+              <h3 class="ntl-services__card-title">Кардіо зона</h3>
+            </div>
+          </div>
+          <p class="ntl-services__card-text">Бігові доріжки, велотренажери та еліпсоїди — для витривалості, здоров'я серця та спалювання калорій після силового.</p>
+          <div class="ntl-services__card-footer">
+            <span class="ntl-services__card-more">Доступно щодня</span>
+            <span class="ntl-services__card-arrow"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ntl-services__card">
+        <div class="ntl-services__card-stripe"></div>
+        <div class="ntl-services__card-body">
+          <div class="ntl-services__card-head">
+            <div class="ntl-services__card-icon">
+              <img loading="lazy" decoding="async" src="https://static.tildacdn.one/lib/icons/tilda/trainer_persona.svg" alt="">
+            </div>
+            <div>
+              <div class="ntl-services__card-index">Послуга 03</div>
+              <h3 class="ntl-services__card-title">Персональний тренер</h3>
+            </div>
+          </div>
+          <p class="ntl-services__card-text">Індивідуальна програма під твої цілі, контроль техніки та постійна підтримка від тренерів з реальними титулами.</p>
+          <div class="ntl-services__card-footer">
+            <span class="ntl-services__card-more">Олег та Катя</span>
+            <span class="ntl-services__card-arrow"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ntl-services__card">
+        <div class="ntl-services__card-stripe"></div>
+        <div class="ntl-services__card-body">
+          <div class="ntl-services__card-head">
+            <div class="ntl-services__card-icon">
+              <img loading="lazy" decoding="async" src="https://static.tildacdn.one/lib/icons/tilda/gymnastics.svg" alt="">
+            </div>
+            <div>
+              <div class="ntl-services__card-index">Послуга 04</div>
+              <h3 class="ntl-services__card-title">Розтяжка та відновлення</h3>
+            </div>
+          </div>
+          <p class="ntl-services__card-text">Окрема зона для стретчингу та роботи з гнучкістю — щоб відновитись після навантаження і попередити травми.</p>
+          <div class="ntl-services__card-footer">
+            <span class="ntl-services__card-more">Включено в абонемент</span>
+            <span class="ntl-services__card-arrow"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ntl-services__card">
+        <div class="ntl-services__card-stripe"></div>
+        <div class="ntl-services__card-body">
+          <div class="ntl-services__card-head">
+            <div class="ntl-services__card-icon">
+              <img loading="lazy" decoding="async" src="https://static.tildacdn.one/lib/icons/tilda/shower_water.svg" alt="">
+            </div>
+            <div>
+              <div class="ntl-services__card-index">Послуга 05</div>
+              <h3 class="ntl-services__card-title">Роздягальні та душ</h3>
+            </div>
+          </div>
+          <p class="ntl-services__card-text">Чисті роздягальні з душовими кабінами для зручності до і після тренування — окремо для чоловіків і жінок.</p>
+          <div class="ntl-services__card-footer">
+            <span class="ntl-services__card-more">Безкоштовно</span>
+            <span class="ntl-services__card-arrow"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ntl-services__cta">
+    <div class="ntl-services__cta-inner">
+      <p class="ntl-services__cta-text">
+        Готовий розпочати?<br>
+        <em>Перше тренування — безкоштовно</em>
+      </p>
+      <a href="#order:Пробне тренування=0" class="ntl-services__cta-btn">
+        Спробувати зараз
+        <span class="ntl-services__cta-arr" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TRAINERS ══════════ -->
+<section class="ntl-trainers" id="trainers">
+  <span class="ntl-trainers__bg-word" aria-hidden="true">TEAM</span>
+  <div class="ntl-trainers__head" data-reveal>
+    <div>
+      <div class="ntl-trainers__label">Команда · Nautilius Gym</div>
+      <h2 class="ntl-trainers__title">Наші<br><em>тренери</em></h2>
+    </div>
+    <div class="ntl-trainers__head-count" aria-hidden="true">02</div>
+  </div>
+  <div class="ntl-trainers__grid" data-reveal>
+    <article class="ntl-trainers__card">
+      <div class="ntl-trainers__photo-wrap">
+        <span class="ntl-trainers__photo-line"></span>
+        <img loading="lazy" decoding="async" class="ntl-trainers__photo" src="https://static.tildacdn.one/tild6262-3961-4234-b031-376434306665/photo_2026-07-13_00-.jpg" alt="Тренер Олег">
+        <div class="ntl-trainers__photo-overlay"></div>
+        <div class="ntl-trainers__photo-caption">
+          <div class="ntl-trainers__photo-role">Персональний тренер</div>
+          <h3 class="ntl-trainers__photo-name">Олег</h3>
+        </div>
+      </div>
+      <div class="ntl-trainers__body">
+        <div class="ntl-trainers__tags">
+          <span class="ntl-trainers__tag">КМС · боротьба</span>
+          <span class="ntl-trainers__tag">МС · пауерліфтинг</span>
+          <span class="ntl-trainers__tag">Чемпіон України</span>
+          <span class="ntl-trainers__tag">Бодібілдинг</span>
+        </div>
+        <p class="ntl-trainers__desc">Олег — про силу, дисципліну та результат. Десятки реальних трансформацій, індивідуальний підхід і харизма, що заряджає з перших хвилин.</p>
+        <div class="ntl-trainers__stats">
+          <div class="ntl-trainers__stat"><span class="ntl-trainers__stat-val">7<em>р</em></span><span class="ntl-trainers__stat-key">Досвід</span></div>
+          <div class="ntl-trainers__stat"><span class="ntl-trainers__stat-val">50<em>+</em></span><span class="ntl-trainers__stat-key">Учнів</span></div>
+          <div class="ntl-trainers__stat"><span class="ntl-trainers__stat-val">3<em>×</em></span><span class="ntl-trainers__stat-key">Чемпіон</span></div>
+        </div>
+        <div class="ntl-trainers__schedule">
+          <div class="ntl-trainers__sched-label">Графік роботи</div>
+          <div class="ntl-trainers__sched-days">
+            <div class="ntl-trainers__sched-day"><span class="ntl-trainers__sched-d">Пн</span><span class="ntl-trainers__sched-t">17–20</span></div>
+            <div class="ntl-trainers__sched-day"><span class="ntl-trainers__sched-d">Вт</span><span class="ntl-trainers__sched-t">10–20</span></div>
+            <div class="ntl-trainers__sched-day"><span class="ntl-trainers__sched-d">Ср</span><span class="ntl-trainers__sched-t">17–20</span></div>
+            <div class="ntl-trainers__sched-day"><span class="ntl-trainers__sched-d">Чт</span><span class="ntl-trainers__sched-t">10–20</span></div>
+            <div class="ntl-trainers__sched-day"><span class="ntl-trainers__sched-d">Пт</span><span class="ntl-trainers__sched-t">17–20</span></div>
+            <div class="ntl-trainers__sched-day"><span class="ntl-trainers__sched-d">Сб</span><span class="ntl-trainers__sched-t">10–20</span></div>
+          </div>
+        </div>
+        <a href="#order:Тренування з Олегом=0" class="ntl-trainers__btn">
+          Записатись до Олега
+          <span class="ntl-trainers__btn-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+    </article>
+    <article class="ntl-trainers__card">
+      <div class="ntl-trainers__photo-wrap">
+        <span class="ntl-trainers__photo-line"></span>
+        <img loading="lazy" decoding="async" class="ntl-trainers__photo" src="https://static.tildacdn.one/tild6161-3763-4433-b731-323765663430/photo_2026-07-13_00-.jpg" alt="Тренер Катя">
+        <div class="ntl-trainers__photo-overlay"></div>
+        <div class="ntl-trainers__photo-caption">
+          <div class="ntl-trainers__photo-role">Персональний тренер</div>
+          <h3 class="ntl-trainers__photo-name">Кісь Катя</h3>
+        </div>
+      </div>
+      <div class="ntl-trainers__body">
+        <div class="ntl-trainers__tags">
+          <span class="ntl-trainers__tag">В спорті з дитинства</span>
+          <span class="ntl-trainers__tag">Анатомія тіла</span>
+          <span class="ntl-trainers__tag">Жіночий тренер</span>
+          <span class="ntl-trainers__tag">Система</span>
+        </div>
+        <p class="ntl-trainers__desc">Катя живе спортом і знає, як привести тіло до результату — без хаосу, тільки система. Цілеспрямована і заряджена на твій прогрес з першого тренування.</p>
+        <div class="ntl-trainers__stats">
+          <div class="ntl-trainers__stat"><span class="ntl-trainers__stat-val">∞</span><span class="ntl-trainers__stat-key">Енергія</span></div>
+          <div class="ntl-trainers__stat"><span class="ntl-trainers__stat-val">100<em>%</em></span><span class="ntl-trainers__stat-key">Результат</span></div>
+          <div class="ntl-trainers__stat"><span class="ntl-trainers__stat-val">♀</span><span class="ntl-trainers__stat-key">Спеціалізація</span></div>
+        </div>
+        <a href="#order:Тренування з Катею=0" class="ntl-trainers__btn">
+          Записатись до Каті
+          <span class="ntl-trainers__btn-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+    </article>
+  </div>
+  <div class="ntl-trainers__cta-strip">
+    <div class="ntl-trainers__cta-inner">
+      <p class="ntl-trainers__cta-text">Не знаєш з кого почати?<br><em>Перше тренування — безкоштовно</em></p>
+      <a href="#order:Пробне тренування=0" class="ntl-trainers__cta-btn">
+        Спробувати безкоштовно
+        <span class="ntl-trainers__cta-arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRICES ══════════ -->
+<section class="ntl-prices" id="prices">
+  <div class="ntl-prices__inner">
+    <div class="ntl-prices__head" data-reveal>
+      <div>
+        <div class="ntl-prices__eyebrow">
+          <span class="ntl-prices__eyebrow-line"></span>
+          <span class="ntl-prices__eyebrow-text">Абонементи · 2026</span>
+        </div>
+        <h2 class="ntl-prices__title">Обери свій<br><em>план</em> <span class="ntl-prices__title-outline">тренувань</span></h2>
+      </div>
+      <p class="ntl-prices__note">Абонемент у <strong>Nautilius Gym</strong> — це твій персональний безлімітний пропуск у світ спорту терміном на <strong>один місяць</strong>.</p>
+    </div>
+    <div class="ntl-prices__grid">
+      <div class="ntl-prices__card" data-reveal>
+        <div class="ntl-prices__plan">Абонемент</div>
+        <h3 class="ntl-prices__name">Учень</h3>
+        <p class="ntl-prices__diff">Для школярів — потрібна довідка з місця навчання. Повний доступ до всіх зон і тренажерів.</p>
+        <div class="ntl-prices__price-block">
+          <div class="ntl-prices__price"><span class="ntl-prices__currency">₴</span><span class="ntl-prices__amount">650</span></div>
+          <div class="ntl-prices__period">/ місяць</div>
+        </div>
+        <ul class="ntl-prices__features">
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Для школярів</li>
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Безлімітні візити</li>
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Діє 1 місяць</li>
+        </ul>
+        <div class="ntl-prices__freeze"><span class="ntl-prices__freeze-dot"></span>Заморозка до 14 днів на місяць включена</div>
+        <a href="#order:Абонемент Учень=650" class="ntl-prices__btn">Оформити <span class="ntl-prices__btn-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+      <div class="ntl-prices__card" data-reveal>
+        <div class="ntl-prices__plan">Абонемент</div>
+        <h3 class="ntl-prices__name">Повний</h3>
+        <p class="ntl-prices__diff">Базовий дорослий тариф. Повний доступ до залу без обмежень у будь-який час роботи.</p>
+        <div class="ntl-prices__price-block">
+          <div class="ntl-prices__price"><span class="ntl-prices__currency">₴</span><span class="ntl-prices__amount">800</span></div>
+          <div class="ntl-prices__period">/ місяць</div>
+        </div>
+        <ul class="ntl-prices__features">
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Для дорослих</li>
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Безлімітні візити</li>
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Діє 1 місяць</li>
+        </ul>
+        <div class="ntl-prices__freeze"><span class="ntl-prices__freeze-dot"></span>Заморозка до 14 днів на місяць включена</div>
+        <a href="#order:Абонемент Повний=800" class="ntl-prices__btn">Оформити <span class="ntl-prices__btn-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+      <div class="ntl-prices__card ntl-prices__card--featured" data-reveal>
+        <span class="ntl-prices__badge">Хіт</span>
+        <div class="ntl-prices__plan">Абонемент</div>
+        <h3 class="ntl-prices__name">Безлімітний</h3>
+        <p class="ntl-prices__diff">Те саме що «Повний», плюс — пріоритетний запис до тренера у пікові вечірні години 18–20.</p>
+        <div class="ntl-prices__price-block">
+          <div class="ntl-prices__price"><span class="ntl-prices__currency">₴</span><span class="ntl-prices__amount">1000</span></div>
+          <div class="ntl-prices__period">/ місяць</div>
+        </div>
+        <ul class="ntl-prices__features">
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Для всіх</li>
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Безлімітні візити</li>
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Діє 1 місяць</li>
+        </ul>
+        <div class="ntl-prices__freeze"><span class="ntl-prices__freeze-dot"></span>Заморозка до 14 днів на місяць включена</div>
+        <a href="#order:Абонемент Безлімітний=1000" class="ntl-prices__btn">Оформити <span class="ntl-prices__btn-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+      <div class="ntl-prices__card" data-reveal>
+        <div class="ntl-prices__plan">Відвідування</div>
+        <h3 class="ntl-prices__name">Разове</h3>
+        <p class="ntl-prices__diff">Одне відвідування без зобов'язань. Ідеально щоб познайомитись із залом перед абонементом.</p>
+        <div class="ntl-prices__price-block">
+          <div class="ntl-prices__price"><span class="ntl-prices__currency">₴</span><span class="ntl-prices__amount">150</span></div>
+          <div class="ntl-prices__period">/ відвідування</div>
+        </div>
+        <ul class="ntl-prices__features">
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Без зобов'язань</li>
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Одне відвідування</li>
+          <li class="ntl-prices__feature"><span class="ntl-prices__feature-icon"><span class="ntl-prices__feature-check"></span></span>Весь зал у розпорядженні</li>
+        </ul>
+        <a href="#order:Разове відвідування=150" class="ntl-prices__btn">Оформити <span class="ntl-prices__btn-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TRIAL ══════════ -->
+<section class="ntl-trial" id="first-visit">
+  <div class="ntl-trial__inner">
+    <div class="ntl-trial__head" data-reveal>
+      <div>
+        <div class="ntl-trial__label">Без сюрпризів · Без продажів</div>
+        <h2 class="ntl-trial__title">Що <em>відбудеться</em><br>на першому<br>тренуванні</h2>
+      </div>
+      <p class="ntl-trial__head-desc">Знаємо, як буває: приходиш на «безкоштовне» — а тобі годину продають абонемент. <strong>У нас не так.</strong> Ось точний план твого першого візиту.</p>
+    </div>
+    <div class="ntl-trial__steps" data-reveal>
+      <div class="ntl-trial__step">
+        <div class="ntl-trial__step-num">Крок 01</div>
+        <div class="ntl-trial__step-time">0 хв — Зустріч</div>
+        <h3 class="ntl-trial__step-title">Тебе зустрічають</h3>
+        <p class="ntl-trial__step-desc">Олег або Катя чекають біля входу. Ніякого «ну, он тренажери». 5 хвилин розмови: ціль, рівень, чи є болі чи обмеження.</p>
+      </div>
+      <div class="ntl-trial__step">
+        <div class="ntl-trial__step-num">Крок 02</div>
+        <div class="ntl-trial__step-time">5–15 хв — Огляд</div>
+        <h3 class="ntl-trial__step-title">Обхід залу</h3>
+        <p class="ntl-trial__step-desc">Де що стоїть, де роздягальня, де душ, як відкривається шафка. Щоб наступного разу ти почувався як вдома.</p>
+      </div>
+      <div class="ntl-trial__step">
+        <div class="ntl-trial__step-num">Крок 03</div>
+        <div class="ntl-trial__step-time">15–50 хв — Тренування</div>
+        <h3 class="ntl-trial__step-title">Реальне заняття</h3>
+        <p class="ntl-trial__step-desc">Тренер поруч. Показує техніку, виправляє, відповідає. Навантаження — під тебе, не під рекорди. Ніякого «сам розберешся».</p>
+      </div>
+      <div class="ntl-trial__step">
+        <div class="ntl-trial__step-num">Крок 04</div>
+        <div class="ntl-trial__step-time">50–60 хв — Фінал</div>
+        <h3 class="ntl-trial__step-title">Підсумок без тиску</h3>
+        <p class="ntl-trial__step-desc">Тренер скаже, що підходить саме тобі. Без агресивних продажів. Хочеш — записуєшся. Не хочеш — ніхто не телефонує щодня.</p>
+      </div>
+      <div class="ntl-trial__step">
+        <div class="ntl-trial__step-num">Бонус</div>
+        <div class="ntl-trial__step-time">Що взяти з собою</div>
+        <h3 class="ntl-trial__step-title">Рушник і воду</h3>
+        <p class="ntl-trial__step-desc">Спортивний одяг, зручне взуття, пляшка води, рушник. Більше нічого. Замки для шафок є, шафки безкоштовні.</p>
+      </div>
+    </div>
+    <div class="ntl-trial__guarantee" data-reveal>
+      <div class="ntl-trial__guarantee-icon">
+        <img loading="lazy" decoding="async" src="https://static.tildacdn.com/lib/icons/tilda/safe_safekeeping_key.svg" alt="">
+      </div>
+      <div class="ntl-trial__guarantee-body">
+        <h3 class="ntl-trial__guarantee-title">Гарантія першого тижня</h3>
+        <p class="ntl-trial__guarantee-text">Якщо купиш абонемент і за перший тиждень зрозумієш, що зал не підходить — <strong>повернемо гроші без зайвих питань.</strong> Ми впевнені у своєму залі. Тому й можемо це пообіцяти.</p>
+      </div>
+      <a href="#order:Пробне тренування=0" class="ntl-trial__guarantee-cta">
+        Записатись
+        <span class="ntl-trial__guarantee-arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+    <div class="ntl-trial__checklist">
+      <div class="ntl-trial__check"><span class="ntl-trial__check-dot"></span>Рушник і вода з собою</div>
+      <div class="ntl-trial__check"><span class="ntl-trial__check-dot"></span>Шафки безкоштовно</div>
+      <div class="ntl-trial__check"><span class="ntl-trial__check-dot"></span>Без зобов'язань після</div>
+      <div class="ntl-trial__check"><span class="ntl-trial__check-dot"></span>Можна прийти просто подивитись</div>
+      <div class="ntl-trial__check"><span class="ntl-trial__check-dot"></span>Повернення грошей за 7 днів</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REVIEWS ══════════ -->
+<section class="ntl-reviews" id="reviews">
+  <span class="ntl-reviews__bg-word" aria-hidden="true">REAL</span>
+  <div class="ntl-reviews__inner">
+    <div class="ntl-reviews__head" data-reveal>
+      <div>
+        <div class="ntl-reviews__label">Реальні люди · Бучач</div>
+        <h2 class="ntl-reviews__title">Такі самі<br>як <em>ти</em></h2>
+      </div>
+      <p class="ntl-reviews__head-note">Не атлети й не моделі. <strong>Звичайні люди</strong> з Бучача, яким було страшно і незручно — але які прийшли і лишились.</p>
+    </div>
+    <div class="ntl-reviews__grid" data-reveal>
+      <div class="ntl-reviews__card">
+        <div class="ntl-reviews__quote-mark">"</div>
+        <p class="ntl-reviews__text">Я 3 роки казав собі «почну з понеділка». Боявся, що буду виглядати смішно. Прийшов — виявилось, що <em>більшість людей просто звичайні, такі як я.</em> Тренер не давив, пояснював спокійно. За 4 місяці скинув 11 кг.</p>
+        <div class="ntl-reviews__result"><span class="ntl-reviews__result-dot"></span><span class="ntl-reviews__result-text">−11 кг за 4 місяці · ходить вже 1,5 роки</span></div>
+        <div class="ntl-reviews__author">
+          <img loading="lazy" decoding="async" class="ntl-reviews__author-photo" src="https://static.tildacdn.com/tild6162-3165-4937-b736-393736333161/photo-1581009146145-.jpg" alt="Максим">
+          <div>
+            <div class="ntl-reviews__author-name">Максим, 36 років</div>
+            <div class="ntl-reviews__author-meta">Менеджер · Бучач<br>У залі з весни 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="ntl-reviews__card">
+        <div class="ntl-reviews__quote-mark">"</div>
+        <p class="ntl-reviews__text">Думала, що тут переважно чоловіки і мені буде некомфортно. Катя одразу все показала, <em>не дала відчути себе чужою.</em> Тепер ходжу тричі на тиждень. Спина перестала боліти, настрій кращий.</p>
+        <div class="ntl-reviews__result"><span class="ntl-reviews__result-dot"></span><span class="ntl-reviews__result-text">Пішов хронічний біль у спині · 8 місяців регулярно</span></div>
+        <div class="ntl-reviews__author">
+          <img loading="lazy" decoding="async" class="ntl-reviews__author-photo" src="https://static.tildacdn.com/tild3166-3962-4231-b662-613733306538/photo-1541534741688-.jpg" alt="Оксана">
+          <div>
+            <div class="ntl-reviews__author-name">Оксана, 41 рік</div>
+            <div class="ntl-reviews__author-meta">Вчителька · Бучач<br>У залі з червня 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="ntl-reviews__card">
+        <div class="ntl-reviews__quote-mark">"</div>
+        <p class="ntl-reviews__text">Купував абонементи в інших залах і не ходив. Тут перше, що здивувало — <em>мені не намагались нічого допродати.</em> Просто показали зал. Тепер це моя ранкова рутина. 2 роки без пропусків.</p>
+        <div class="ntl-reviews__result"><span class="ntl-reviews__result-dot"></span><span class="ntl-reviews__result-text">2 роки без пропусків · прийшов на 3-й рік</span></div>
+        <div class="ntl-reviews__author">
+          <img loading="lazy" decoding="async" class="ntl-reviews__author-photo" src="https://static.tildacdn.com/tild3066-3930-4861-a332-383032383835/photo-1507398941214-.jpg" alt="Тарас">
+          <div>
+            <div class="ntl-reviews__author-name">Тарас, 38 років</div>
+            <div class="ntl-reviews__author-meta">Підприємець · Бучач<br>У залі з 2022</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="ntl-faq" id="faq">
+  <div class="ntl-faq__inner">
+    <div class="ntl-faq__head" data-reveal>
+      <div>
+        <div class="ntl-faq__label">Питання та відповіді</div>
+        <h2 class="ntl-faq__title">Те що<br>тебе <em>турбує</em></h2>
+      </div>
+      <p class="ntl-faq__head-note">Зібрали питання, які люди зазвичай соромляться запитати. Відповідаємо чесно, без маркетингових фраз.</p>
+    </div>
+    <ul class="ntl-faq__list" role="list" data-reveal>
+      <li class="ntl-faq__item">
+        <button class="ntl-faq__btn" aria-expanded="false"><span class="ntl-faq__q">Чи будуть мене навчати, чи просто скажуть «он тренажери»?</span><span class="ntl-faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        <div class="ntl-faq__body"><p class="ntl-faq__a">На першому візиті тренер поруч увесь час. Покаже техніку, відповість на питання. Якщо береш звичайний абонемент — підійти до тренера за порадою теж можна будь-коли. Це наша культура.</p></div>
+      </li>
+      <li class="ntl-faq__item">
+        <button class="ntl-faq__btn" aria-expanded="false"><span class="ntl-faq__q">Який контингент? Чи будуть косо дивитись на новачка?</span><span class="ntl-faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        <div class="ntl-faq__body"><p class="ntl-faq__a">Більшість — 25–45 років. Вчителі, підприємці, офісні. Люди, які хочуть бути в тонусі, а не ставати чемпіонами. Зарозумілих «качків» практично немає. Якщо хтось поводиться некоректно — скажи нам.</p></div>
+      </li>
+      <li class="ntl-faq__item">
+        <button class="ntl-faq__btn" aria-expanded="false"><span class="ntl-faq__q">Ввечері черги? Чи доведеться чекати на тренажер?</span><span class="ntl-faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        <div class="ntl-faq__body"><p class="ntl-faq__a">Пік — 18:00–20:00 у будні, до 35 людей одночасно. На силові стійки буває невелика черга (5–10 хв). Вільний зал — ранок 7:00–10:00 або обід 12:00–15:00.</p></div>
+      </li>
+      <li class="ntl-faq__item">
+        <button class="ntl-faq__btn" aria-expanded="false"><span class="ntl-faq__q">Чим «Безлімітний» відрізняється від «Повного» за 800 грн?</span><span class="ntl-faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        <div class="ntl-faq__body"><p class="ntl-faq__a">Доступ до залу однаковий. Різниця — <strong>пріоритетний запис до тренера у пікові години (18–20)</strong>. Якщо ходиш вранці або вдень — «Повний» за 800 ₴ ідеально підходить. «Безлімітний» — для тих, хто може тільки ввечері і хоче гарантований час із тренером.</p></div>
+      </li>
+      <li class="ntl-faq__item">
+        <button class="ntl-faq__btn" aria-expanded="false"><span class="ntl-faq__q">Можна заморозити абонемент, якщо захворію або поїду?</span><span class="ntl-faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        <div class="ntl-faq__body"><p class="ntl-faq__a">Так, до <strong>14 днів на місяць</strong> — в кожному абонементі. Скажи адміністратору або тренеру. Гроші не горять. Хвороба, відрядження, відпустка — без питань.</p></div>
+      </li>
+      <li class="ntl-faq__item">
+        <button class="ntl-faq__btn" aria-expanded="false"><span class="ntl-faq__q">Що якщо куплю і зрозумію, що не моє?</span><span class="ntl-faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        <div class="ntl-faq__body"><p class="ntl-faq__a">Якщо протягом <strong>першого тижня</strong> зрозумієш, що зал не підходить — повертаємо гроші. Без бюрократії. Ми впевнені у своєму залі — тому й можемо це пообіцяти.</p></div>
+      </li>
+      <li class="ntl-faq__item">
+        <button class="ntl-faq__btn" aria-expanded="false"><span class="ntl-faq__q">Є душові? Шафки? Чиста роздягальня?</span><span class="ntl-faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        <div class="ntl-faq__body"><p class="ntl-faq__a">Так. Окремі роздягальні для чоловіків і жінок. Душові з гарячою водою. Шафки з замками — безкоштовно. Прибирання щодня. Якщо щось не так — кажи адміністратору одразу.</p></div>
+      </li>
+      <li class="ntl-faq__item">
+        <button class="ntl-faq__btn" aria-expanded="false"><span class="ntl-faq__q">Мені зателефонують і будуть нав'язувати послуги?</span><span class="ntl-faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        <div class="ntl-faq__body"><p class="ntl-faq__a">Ні. Телефонуємо один раз — домовитись про зручний час. Не хочеш дзвінків — напиши у формі «краще в Viber» і ми напишемо туди. Якщо 3 рази не взяв трубку — лишаємо повідомлення і не турбуємо більше.</p></div>
+      </li>
+      <li class="ntl-faq__item">
+        <button class="ntl-faq__btn" aria-expanded="false"><span class="ntl-faq__q">Чи є програма для початківців?</span><span class="ntl-faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        <div class="ntl-faq__body"><p class="ntl-faq__a">На першому тренуванні тренер складає базову програму під твій рівень і ціль. Ця програма залишається з тобою. З персональним тренером — глибша індивідуальна програма з контролем прогресу.</p></div>
+      </li>
+      <li class="ntl-faq__item">
+        <button class="ntl-faq__btn" aria-expanded="false"><span class="ntl-faq__q">Можна просто прийти подивитись без запису?</span><span class="ntl-faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        <div class="ntl-faq__body"><p class="ntl-faq__a">Так. Зайди і скажи, що хочеш подивитись — покажемо весь зал без зобов'язань. Але краще зателефонуй заздалегідь: <a href="tel:+380975550000">+38 (097) 555-00-00</a> — щоб тренер був вільний і провів нормальну екскурсію.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ CONTACTS ══════════ -->
+<section class="ntl-contacts" id="contacts">
+  <span class="ntl-contacts__bg-word" aria-hidden="true">GYM</span>
+  <div class="ntl-contacts__inner">
+    <div class="ntl-contacts__head" data-reveal>
+      <div>
+        <div class="ntl-contacts__label">Контакти · Nautilius Gym</div>
+        <h2 class="ntl-contacts__title">
+          Знайди<br>
+          <em>нас</em><br>
+          <span class="ntl-contacts__title-outline">сьогодні</span>
+        </h2>
+      </div>
+      <p class="ntl-contacts__head-desc">
+        Ми у <strong>Бучачі</strong> — приходь на перше тренування безкоштовно або залиш заявку і ми передзвонимо. Відповідаємо швидко.
+      </p>
+    </div>
+    <div class="ntl-contacts__body">
+      <div class="ntl-contacts__info" data-reveal>
+        <div class="ntl-contacts__info-group">
+          <div class="ntl-contacts__info-label">Телефон</div>
+          <a class="ntl-contacts__phone-link" href="tel:+380975550000">+38 (097) 555-00-00</a>
+        </div>
+        <div class="ntl-contacts__info-group">
+          <div class="ntl-contacts__info-label">Адреса</div>
+          <div class="ntl-contacts__info-item">
+            <span class="ntl-contacts__info-dot"></span>
+            <span class="ntl-contacts__info-text">
+              <strong>Бучач, Тернопільська область</strong>
+              вул. Незалежності (уточнюйте при дзвінку)
+            </span>
+          </div>
+        </div>
+        <div class="ntl-contacts__info-group">
+          <div class="ntl-contacts__info-label">Графік роботи</div>
+          <div class="ntl-contacts__schedule">
+            <div class="ntl-contacts__sched-row">
+              <span class="ntl-contacts__sched-day">Понеділок — П'ятниця</span>
+              <span class="ntl-contacts__sched-time">7:00 — 22:00</span>
+            </div>
+            <div class="ntl-contacts__sched-row">
+              <span class="ntl-contacts__sched-day">Субота</span>
+              <span class="ntl-contacts__sched-time">8:00 — 20:00</span>
+            </div>
+            <div class="ntl-contacts__sched-row">
+              <span class="ntl-contacts__sched-day">Неділя</span>
+              <span class="ntl-contacts__sched-time">9:00 — 18:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ntl-contacts__form-col" data-reveal>
+        <div class="ntl-contacts__form-title">Залиш заявку — передзвонимо</div>
+        <form id="ntlContactForm" name="ntlContactForm" class="ntl-cform t-form js-form-proccess" role="form" action="#" method="POST" data-vibeblock-form="true" data-formactiontype="2" data-inputbox=".vb-input-group" data-success-popup="y" novalidate>
+          <div class="js-successbox t-form__successbox" style="display:none">
+            ✓ Дякуємо! Ми зателефонуємо вам найближчим часом.
+          </div>
+          <div class="ntl-cform__body">
+            <div class="vb-input-group">
+              <label for="ntl-name">Ваше ім'я</label>
+              <input id="ntl-name" type="text" name="Name" placeholder="Наприклад: Олександр" class="js-tilda-rule" data-tilda-req="1" data-tilda-rule="name" maxlength="60" autocomplete="name">
+              <div class="t-input-error"></div>
+            </div>
+            <div class="vb-input-group">
+              <label for="ntl-phone">Номер телефону</label>
+              <input id="ntl-phone" type="tel" name="Phone" placeholder="+38 (0__) ___-__-__" class="js-tilda-rule" data-tilda-req="1" data-tilda-rule="phone" maxlength="24" autocomplete="tel">
+              <div class="t-input-error"></div>
+            </div>
+            <div class="vb-input-group">
+              <label for="ntl-msg">Повідомлення (необов'язково)</label>
+              <textarea id="ntl-msg" name="Message" placeholder="Запитання, побажання або мета тренування..." rows="4" maxlength="500"></textarea>
+              <div class="t-input-error"></div>
+            </div>
+            <button type="submit" class="t-submit ntl-cform__submit">
+              <span class="ntl-cform__submit-label">Надіслати заявку</span>
+              <span class="ntl-cform__submit-arr" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <div class="ntl-cform__no-spam"><span class="ntl-cform__no-spam-dot"></span>Не любиш дзвінки? Напиши «краще в Viber» — і ми напишемо туди.</div>
+            <p class="ntl-cform__privacy">Надсилаючи форму, ви погоджуєтесь на обробку персональних даних</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="ntl-contacts__map">
+    <span class="ntl-contacts__map-overlay"></span>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10554.012345!2d25.384!3d49.0597!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4730c0b0b0b0b0b1%3A0x1!2z0JHRg9GH0LDRh9GM!5e0!3m2!1suk!2sua!4v1700000000000!5m2!1suk!2sua" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Nautilius Gym на карті" aria-label="Карта розташування Nautilius Gym у Бучачі"></iframe>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="ntl-footer">
+  <div class="ntl-footer__inner">
+    <div class="ntl-footer__top">
+      <a href="#" class="ntl-footer__logo" aria-label="Nautilius Gym — на початок сторінки">
+        <div class="ntl-footer__logo-badge" aria-hidden="true">
+          <span class="ntl-footer__logo-letter">N</span>
+        </div>
+        <div class="ntl-footer__logo-wordmark">
+          <span class="ntl-footer__logo-name">NAUTILIUS <em>GYM</em></span>
+          <span class="ntl-footer__logo-sub">Бучач · з 2012</span>
+        </div>
+      </a>
+      <nav class="ntl-footer__nav" aria-label="Навігація футера">
+        <div class="ntl-footer__nav-title">Навігація</div>
+        <div class="ntl-footer__nav-links">
+          <a href="#about"    class="ntl-footer__nav-link">Про нас</a>
+          <a href="#services" class="ntl-footer__nav-link">Послуги</a>
+          <a href="#trainers" class="ntl-footer__nav-link">Тренери</a>
+          <a href="#prices"   class="ntl-footer__nav-link">Ціни</a>
+          <a href="#contacts" class="ntl-footer__nav-link">Контакти</a>
+        </div>
+      </nav>
+      <div class="ntl-footer__contacts">
+        <a class="ntl-footer__contact-phone" href="tel:+380975550000">+38 (097) 555-00-00</a>
+        <div class="ntl-footer__contact-addr">Бучач, Тернопільська обл.</div>
+        <div class="ntl-footer__contact-hours">Пн–Пт 7–22 · Сб 8–20 · Нд 9–18</div>
+        <a href="#order:Пробне тренування=0" class="ntl-footer__cta">
+          Прийти подивитись
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="ntl-footer__bottom">
+      <p class="ntl-footer__copy">
+        © 2012–2026 <strong>Nautilius Gym</strong>. Всі права захищено.
+      </p>
+      <span class="ntl-footer__badge">Бучач · Тернопільська обл.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ SUCCESS MODAL ══════════ -->
+<div class="ntl-modal" id="ntlSuccessModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ntlModalTitle">
+  <div class="ntl-modal__backdrop" data-modal-close></div>
+  <div class="ntl-modal__panel">
+    <button class="ntl-modal__close" type="button" aria-label="Закрити" data-modal-close>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <span class="ntl-modal__icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <h3 id="ntlModalTitle" class="ntl-modal__title">Дякуємо!</h3>
+    <p class="ntl-modal__text">Наш менеджер уже готує для вас персональний бонус і зв'яжеться у Viber/Telegram протягом 10 хвилин.</p>
+    <button class="ntl-modal__btn" type="button" data-modal-close>Добре, дякую</button>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── Smooth anchor scroll (accounts for sticky header height) ── */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    var href = link.getAttribute('href');
+    if (!href || href.length < 2 || href.indexOf(':') !== -1) return; // skip bare "#" and Tilda "#order:..." cart links
+    link.addEventListener('click', function (e) {
+      var target;
+      try { target = document.querySelector(href); } catch (err) { return; }
+      if (!target) return;
+      e.preventDefault();
+      var headerEl = document.querySelector('.ntl-header');
+      var offset = headerEl ? headerEl.getBoundingClientRect().height : 0;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - offset - 12;
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ── Section reveal on scroll ── */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if (revealEls.length) {
+    var revealGroups = new Map();
+    revealEls.forEach(function (el) {
+      var parent = el.parentElement;
+      if (!revealGroups.has(parent)) revealGroups.set(parent, []);
+      revealGroups.get(parent).push(el);
+    });
+    revealGroups.forEach(function (siblings) {
+      siblings.forEach(function (el, i) {
+        el.style.transitionDelay = Math.min(i * 70, 280) + 'ms';
+      });
+    });
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+      revealEls.forEach(function (el) { revealObserver.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+  }
+
+  /* ── Button ripple ── */
+  var rippleTargets = document.querySelectorAll('.ntl-header__cta-btn, .ntl-hero__btn-primary, .ntl-about__cta, .ntl-services__cta-btn, .ntl-trainers__btn, .ntl-trainers__cta-btn, .ntl-prices__btn, .ntl-trial__guarantee-cta, .ntl-footer__cta, .ntl-cform__submit, .ntl-modal__btn');
+  rippleTargets.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      if (reduceMotion) return;
+      var rect = btn.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height) * 1.6;
+      var ripple = document.createElement('span');
+      ripple.className = 'ntl-ripple';
+      ripple.style.width = size + 'px';
+      ripple.style.height = size + 'px';
+      var x = (typeof e.clientX === 'number' && e.clientX !== 0) ? e.clientX - rect.left : rect.width / 2;
+      var y = (typeof e.clientY === 'number' && e.clientY !== 0) ? e.clientY - rect.top : rect.height / 2;
+      ripple.style.left = (x - size / 2) + 'px';
+      ripple.style.top = (y - size / 2) + 'px';
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', function () { ripple.remove(); });
+    });
+  });
+
+  /* ── Burger menu ── */
+  var burger = document.getElementById('ntlBurger');
+  var menu   = document.getElementById('ntlMobileMenu');
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      var isOpen = menu.classList.toggle('is-open');
+      burger.classList.toggle('is-active', isOpen);
+      burger.setAttribute('aria-expanded', String(isOpen));
+      menu.setAttribute('aria-hidden', String(!isOpen));
+    });
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menu.classList.remove('is-open');
+        burger.classList.remove('is-active');
+        burger.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+      });
+    });
+  }
+
+  /* ── Hero bg fade-in ── */
+  var bg = document.getElementById('ntlHeroBg');
+  if (bg) {
+    setTimeout(function () { bg.classList.add('is-loaded'); }, 100);
+  }
+
+  /* ── Hero spotlight (cursor-follow glow, pointer devices only) ── */
+  var heroSection = document.querySelector('.ntl-hero');
+  var heroBeam = document.querySelector('.ntl-hero__overlay-beam');
+  if (heroSection && heroBeam && !reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    heroSection.addEventListener('mousemove', function (e) {
+      var rect = heroSection.getBoundingClientRect();
+      var x = ((e.clientX - rect.left) / rect.width) * 100;
+      var y = ((e.clientY - rect.top) / rect.height) * 100;
+      heroBeam.style.setProperty('--mx', x + '%');
+      heroBeam.style.setProperty('--my', y + '%');
+    });
+  }
+
+  /* ── Stats counter (IntersectionObserver) ── */
+  var statsBar = document.querySelector('.ntl-hero__statsbar');
+  if (statsBar && 'IntersectionObserver' in window) {
+    var animated = false;
+    var obs = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && !animated) {
+        animated = true;
+        document.querySelectorAll('.ntl-hero__stat-num[data-target]').forEach(function (el) {
+          var target   = parseInt(el.getAttribute('data-target'), 10);
+          var sup      = el.getAttribute('data-sup') || '';
+          var duration = 1600;
+          var startTime = null;
+          el.innerHTML = '0<sup>' + sup + '</sup>';
+          var textNode = el.firstChild;
+          function step(ts) {
+            if (!startTime) startTime = ts;
+            var p = Math.min((ts - startTime) / duration, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            if (textNode && textNode.nodeType === 3) textNode.nodeValue = Math.floor(eased * target);
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+        obs.disconnect();
+      }
+    }, { threshold: 0.4 });
+    obs.observe(statsBar);
+  }
+
+  /* ── Success modal ── */
+  var modal = document.getElementById('ntlSuccessModal');
+  var lastFocusedEl = null;
+  function openSuccessModal() {
+    if (!modal) return;
+    lastFocusedEl = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    var closeBtn = modal.querySelector('.ntl-modal__close');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeSuccessModal() {
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+  }
+  if (modal) {
+    modal.querySelectorAll('[data-modal-close]').forEach(function (el) {
+      el.addEventListener('click', closeSuccessModal);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeSuccessModal();
+    });
+  }
+
+  /* ── Contact form: validation + simulated submit ── */
+  var cform = document.getElementById('ntlContactForm');
+  if (cform) {
+    var nameInput   = document.getElementById('ntl-name');
+    var phoneInput  = document.getElementById('ntl-phone');
+    var submitBtn   = cform.querySelector('.ntl-cform__submit');
+    var submitLabel = cform.querySelector('.ntl-cform__submit-label');
+
+    var isValidName = function (v) {
+      v = (v || '').trim();
+      return v.length >= 2 && v.length <= 60 && /^[a-zA-Zа-яёіїєА-ЯЁІЇЄ'’\-\s]+$/.test(v);
+    };
+    var isValidPhone = function (v) {
+      var digits = (v || '').replace(/\D/g, '');
+      if (digits.length === 12 && digits.indexOf('380') === 0) return true;
+      if (digits.length === 10 && digits.indexOf('0') === 0) return true;
+      if (digits.length === 9) return true;
+      return false;
+    };
+    var setError = function (input, message) {
+      var group = input.closest('.vb-input-group');
+      if (!group) return;
+      group.classList.add('has-error');
+      var errEl = group.querySelector('.t-input-error');
+      if (errEl) errEl.textContent = message;
+      group.classList.remove('ntl-shake');
+      void group.offsetWidth; // restart the shake animation on repeated invalid attempts
+      group.classList.add('ntl-shake');
+    };
+    var clearError = function (input) {
+      var group = input.closest('.vb-input-group');
+      if (!group) return;
+      group.classList.remove('has-error');
+      var errEl = group.querySelector('.t-input-error');
+      if (errEl) errEl.textContent = '';
+    };
+    [nameInput, phoneInput].forEach(function (input) {
+      if (!input) return;
+      input.addEventListener('input', function () { clearError(input); });
+    });
+
+    cform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!submitBtn || submitBtn.disabled) return; // guard against double-submit on rapid double clicks
+
+      var valid = true;
+      if (!nameInput || !isValidName(nameInput.value)) {
+        valid = false;
+        if (nameInput) setError(nameInput, 'Введіть, будь ласка, ваше ім\'я (мінімум 2 літери)');
+      }
+      if (!phoneInput || !isValidPhone(phoneInput.value)) {
+        valid = false;
+        if (phoneInput) setError(phoneInput, 'Перевірте номер телефону — здається, тут помилка');
+      }
+      if (!valid) return;
+
+      submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Надсилаємо…';
+
+      setTimeout(function () {
+        openSuccessModal();
+        cform.reset();
+        submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Надіслати заявку';
+        cform.querySelectorAll('.vb-input-group').forEach(function (g) {
+          g.classList.remove('has-error', 'ntl-shake');
+        });
+        cform.querySelectorAll('.t-input-error').forEach(function (el) { el.textContent = ''; });
+      }, 900);
+    });
+  }
+
+  /* ── FAQ accordion ── */
+  document.querySelectorAll('.ntl-faq__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var body   = btn.nextElementSibling;
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.ntl-faq__btn').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+        var s = b.nextElementSibling;
+        if (s) s.classList.remove('is-open');
+      });
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        if (body) body.classList.add('is-open');
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
